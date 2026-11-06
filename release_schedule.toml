@@ -1,0 +1,128 @@
+# Release schedule for release_week.py.
+# Each entry is released on the Friday before its teaching week.
+# `content`   : source folders copied to students (solutions excluded) and shown on the website.
+# `solutions` : folders whose *solution* files are released on that date.
+# Releases are cumulative on the website: everything with date <= the target date is shown.
+#
+# Folder numbers stop matching teaching weeks from week 18 onwards (TW18 is consolidation),
+# so folder 18 (curve fitting) is TW19, 19 is TW20, 20 is TW21 and 21 is TW22.
+# Dates from https://www.bristol.ac.uk/university/dates/ (2026/27): TB1 21 Sep - 11 Dec 2026,
+# TB2 18 Jan - 30 Apr 2027 (TW13 = 18 Jan, TW14 = 25 Jan, TW19 = 1 Mar), spring vacation 22 Mar - 9 Apr
+# (unnumbered), so TW22 = 12 Apr and TW23 = 19 Apr.
+
+# Website files not tied to a week that must not be rendered yet. Remove an entry to publish it.
+hidden_site_files = [
+  "formative/numpy_basics.qmd",
+  "slides/tmp.ipynb",
+  "slides/test_output.ipynb",
+]
+
+[[release]]  # TW1
+date = 2026-09-18
+content = ["01"]
+solutions = []
+
+[[release]]  # TW2
+date = 2026-09-25
+content = ["02"]
+solutions = ["01"]
+
+[[release]]  # TW3
+date = 2026-10-02
+content = ["03"]
+solutions = ["02"]
+
+[[release]]  # TW4
+date = 2026-10-09
+content = ["04"]
+solutions = ["03"]
+
+[[release]]  # TW5
+date = 2026-10-16
+content = ["05"]
+solutions = ["04", "05"]
+
+[[release]]  # TW7 (TW6 consolidation)
+date = 2026-10-30
+content = ["07"]
+solutions = []
+
+[[release]]  # TW8
+date = 2026-11-06
+content = ["08"]
+solutions = ["07"]
+
+[[release]]  # TW9
+date = 2026-11-13
+content = ["09"]
+solutions = ["08"]
+
+[[release]]  # TW10
+date = 2026-11-20
+content = ["10"]
+solutions = ["09"]
+
+[[release]]  # TW11
+date = 2026-11-27
+content = ["11"]
+solutions = ["10"]
+
+[[release]]  # TW12 consolidation
+date = 2026-12-04
+content = []
+solutions = ["11"]
+
+[[release]]  # TW13
+date = 2027-01-15
+content = ["13"]
+solutions = []
+
+[[release]]  # TW14
+date = 2027-01-22
+content = ["14"]
+solutions = ["13"]
+
+[[release]]  # TW15
+date = 2027-01-29
+content = ["15"]
+solutions = ["14"]
+
+[[release]]  # TW16
+date = 2027-02-05
+content = ["16"]
+solutions = ["15"]
+
+[[release]]  # TW17
+date = 2027-02-12
+content = ["17"]
+solutions = ["16"]
+
+[[release]]  # TW18 consolidation
+date = 2027-02-19
+content = []
+solutions = ["17"]
+
+[[release]]  # TW19 curve fitting
+date = 2027-02-26
+content = ["18"]
+solutions = []
+
+[[release]]  # TW20 software engineering
+date = 2027-03-05
+content = ["19"]
+solutions = ["18"]
+
+[[release]]  # TW21 report writing
+date = 2027-03-12
+content = ["20"]
+solutions = ["19"]
+
+[[release]]  # TW22 reflections (Friday before, end of spring vacation)
+date = 2027-04-09
+content = ["21"]
+solutions = ["20"]
+
+[[release]]  # TW23 drop-in
+date = 2027-04-16
+content = []
+solutions = ["21"]
