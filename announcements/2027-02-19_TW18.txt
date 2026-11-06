@@ -1,0 +1,12 @@
+Subject: Week 18 - Consolidation week
+
+Hi all,
+
+Project 3 is submitted, so well done. Week 18 is a consolidation week with no new material. Use it to revisit pandas and the plotting libraries, or to rebuild last week's dashboard with your own twist.
+
+The solutions to the advanced plotting exercises are now on the website:
+https://fturci.github.io/intro-coding-data-analysis-mirror/17/exercises_advanced_plotting-solutions.html
+
+Next week we start fitting models to data: given some noisy measurements, which curve explains them best, and how sure can you be about it?
+
+The teaching team

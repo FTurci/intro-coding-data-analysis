@@ -49,6 +49,10 @@ def require_clean(repo, branch):
         sys.exit(f"{repo} has uncommitted changes; commit or stash them first")
 
 
+class NoRelease(Exception):
+    pass
+
+
 class Schedule:
     def __init__(self, path, date):
         cfg = tomllib.loads(path.read_text())
@@ -56,7 +60,7 @@ class Schedule:
         matches = [r for r in releases if r["date"] == date]
         if not matches:
             upcoming = [r["date"] for r in releases if r["date"] > date]
-            sys.exit(f"no release scheduled on {date}; next one: {upcoming[0] if upcoming else 'none'}")
+            raise NoRelease(f"no release scheduled on {date}; next one: {upcoming[0] if upcoming else 'none'}")
         self.release = matches[0]
         past = [r for r in releases if r["date"] <= date]
         self.content = {w for r in past for w in r["content"]}
@@ -184,17 +188,18 @@ def uncomment_released(text, s):
     return "\n".join(out)
 
 
-def render_targets(project, s):
-    targets = []
-    for p in sorted(project.rglob("*")):
-        if p.suffix not in (".qmd", ".ipynb"):
-            continue
-        rel = p.relative_to(project)
-        if any(part.startswith(("_", ".")) for part in rel.parts):
-            continue
-        if s.released(rel.as_posix()):
-            targets.append(rel.as_posix())
-    return targets
+def render_targets(projects, s):
+    targets = set()
+    for project in projects:
+        for p in project.rglob("*"):
+            if p.suffix not in (".qmd", ".ipynb"):
+                continue
+            rel = p.relative_to(project)
+            if any(part.startswith(("_", ".")) for part in rel.parts):
+                continue
+            if s.released(rel.as_posix()):
+                targets.add(rel.as_posix())
+    return sorted(targets)
 
 
 def with_render_list(text, targets):
@@ -228,7 +233,8 @@ def release_website(s, dry):
     if dry:
         git(MIRROR, "fetch", "origin", QUARTO_BRANCH)
         current = git(MIRROR, "show", f"origin/{QUARTO_BRANCH}:{yml_rel}", capture=True)
-        project = SOURCE / "quarto"
+        # the real run renders the worktree after syncing the source into it, i.e. the union of both
+        projects = [SOURCE / "quarto"] + ([QUARTO_WT / "quarto"] if QUARTO_WT.exists() else [])
     else:
         if not QUARTO_WT.exists():
             git(MIRROR, "worktree", "add", str(QUARTO_WT), QUARTO_BRANCH)
@@ -238,9 +244,10 @@ def release_website(s, dry):
         sh(["rsync", "-a", "--exclude=_quarto.yml", "--exclude=/_site", "--exclude=/.quarto", *junk,
             f"{SOURCE / 'quarto'}/", f"{QUARTO_WT / 'quarto'}/"], None)
         project = QUARTO_WT / "quarto"
+        projects = [project]
         current = (project / "_quarto.yml").read_text()
 
-    new = with_render_list(uncomment_released(current, s), render_targets(project, s))
+    new = with_render_list(uncomment_released(current, s), render_targets(projects, s))
     diff = list(difflib.unified_diff(current.splitlines(), new.splitlines(), "_quarto.yml (before)",
                                      "_quarto.yml (after)", lineterm="", n=1))
     print("\n".join(diff) if diff else "  _quarto.yml unchanged")
@@ -264,9 +271,14 @@ def main():
     ap.add_argument("--date", type=dt.date.fromisoformat, default=dt.date.today())
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", choices=["students", "website"])
+    ap.add_argument("--scheduled", action="store_true", help="exit quietly (status 0) if nothing is scheduled today")
     a = ap.parse_args()
     sys.stdout.reconfigure(line_buffering=True)
-    s = Schedule(SOURCE / "release_schedule.toml", a.date)
+    try:
+        s = Schedule(SOURCE / "release_schedule.toml", a.date)
+    except NoRelease as e:
+        print(e)
+        sys.exit(0 if a.scheduled else 1)
     print(f"Release for {a.date}: {s.label()}" + ("   [DRY RUN]" if a.dry_run else ""))
     print(f"  website will show weeks {sorted(s.content)}, solutions {sorted(s.solutions)}")
     if a.only != "website":

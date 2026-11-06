@@ -1,0 +1,20 @@
+Subject: Week 11 - Life beyond the notebook
+
+Hi all,
+
+Jupyter notebooks are great, but real scientific computing also happens in files, folders and terminals. This week we step outside the notebook.
+
+You will find your way around the file system from Python: where you are, what is there, and how to create and move between folders and files. You'll then run Python scripts, first from a notebook and then from the terminal, and reuse code you have written instead of copy-pasting it. These are small habits that save a lot of time once your projects grow.
+
+It is also a consolidation week, so the exercises are riddles: a set of NumPy riddles and a set of plain Python riddles. Each one is short, and some are sneakier than they look. They are a good check of everything from weeks 1 to 10.
+
+Also out now: solutions to both parts of last week's galaxy-masking exercises.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/11/lecture_beyond_the_notebook.html
+Riddles:   https://fturci.github.io/intro-coding-data-analysis-mirror/11/exercises_riddles.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Project 2 deadline: Wednesday 2 December at 12pm.
+
+See you on Monday,
+The teaching team

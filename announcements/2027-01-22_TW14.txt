@@ -1,0 +1,18 @@
+Subject: Week 14 - Cleaning up: pre-processing real data
+
+Hi all,
+
+Real data is never clean. There are missing values, dates stored as text, odd status flags and columns you didn't ask for. Most of a data scientist's time goes into fixing this, and this week you will learn to do it properly.
+
+We take a real weather record from the Met Office station at Yeovilton, Somerset, and clean it step by step. That means converting types, turning dates into datetimes, finding and handling missing values, and deriving new features such as the season. At the end we export a tidy dataset.
+
+The exercises repeat the process on the weather data, then switch to the UCI wine quality dataset: you will categorise wines, build new features and filter your way to some interesting finds.
+
+Also out now: solutions to last week's pandas basics exercises.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/14/lecture_pandas_preprocessing.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/14/exercises_pandas_preprocessing.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+See you on Monday,
+The teaching team

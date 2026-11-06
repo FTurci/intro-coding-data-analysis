@@ -1,0 +1,20 @@
+Subject: Week 15 - Plotting with pandas: from tables to stories
+
+Hi all,
+
+You can clean a dataset now. This week you'll make it tell a story.
+
+pandas can plot Series and DataFrames directly, and it is especially good with time series. We'll chart world population over time and monthly global temperature anomalies, smooth noisy data to bring out the trend, and save publication-ready figures.
+
+The exercises tackle a serious question with real data: global deforestation. You will reshape and plot deforestation by region and continent, then merge in vegetable oil production data to see whether the two trends move together. Be careful with the interpretation at the end; correlation is not the whole story.
+
+Also out now: solutions to last week's pre-processing exercises.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/15/lecture_pandas_plotting.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/15/exercises_pandas_plotting.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Project 3: assessment information will be released on Wednesday 3 February at 12pm.
+
+See you on Monday,
+The teaching team

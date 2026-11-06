@@ -1,0 +1,20 @@
+Subject: Week 10 - Arrays in more dimensions (and a galaxy to measure)
+
+Hi all,
+
+An image is just a 2D array of numbers. Once you accept that, a lot of science becomes array manipulation.
+
+This week we move beyond 1D: shape, axes and rank, slicing in several dimensions, reshaping, and broadcasting. Broadcasting is the trick that lets NumPy combine arrays of different shapes without a single loop. We will also look at 2D arrays as matrices, and at matrices as images.
+
+The exercises are a two-part pair-programming challenge using a real telescope image of the galaxy NGC 253. You will build a circular mask, stretch it into an ellipse that fits the galaxy, and use it to measure how bright the galaxy is. Hints are available if you get stuck.
+
+Also out now: solutions to last week's matplotlib exercises.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/10/lecture_multidimensionalArrays.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/10/exercises_part1.html and https://fturci.github.io/intro-coding-data-analysis-mirror/10/exercises_part2.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Reminder: Project 2 is due on Wednesday 2 December at 12pm.
+
+See you on Monday,
+The teaching team

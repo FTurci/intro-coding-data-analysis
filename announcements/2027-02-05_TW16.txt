@@ -1,0 +1,20 @@
+Subject: Week 16 - pandas vs NumPy: when to use which
+
+Hi all,
+
+You now know two ways to handle numerical data. This week we put them side by side.
+
+We compare reading data, indexing and slicing (and the trap of using [] without loc or iloc), maths and statistics on tables, and plotting with each. We also cover one of the most common sources of silent bugs: views versus copies. You'll see when changing a "copy" also changes your original data, and how to avoid it.
+
+The exercises have you recreate the famous SettingWithCopyWarning, break some code on purpose, and then do the same tasks in both libraries: grouping, string operations and correlation matrices. You'll also work with real solar energy data.
+
+Also out now: solutions to last week's deforestation exercises.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/16/lecture_pandas_vs_numpy.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/16/exercises_pandas_vs_numpy.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Reminder: Project 3 is due on Wednesday 17 February at 12pm.
+
+See you on Monday,
+The teaching team

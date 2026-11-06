@@ -1,0 +1,15 @@
+Subject: Week 12 - Consolidation week, plus riddle solutions
+
+Hi all,
+
+Project 2 is in, so well done for getting it over the line. Week 12 is a consolidation week: there is no new material, which makes it a good moment to go back over anything from NumPy, matplotlib or multidimensional arrays that didn't quite click.
+
+The solutions to last week's NumPy and Python riddles are now on the website. Try the riddles you skipped before you look at the answers. If your solution is different from ours but still works, that's a good sign, not a problem.
+
+Riddle solutions: https://fturci.github.io/intro-coding-data-analysis-mirror/11/exercises_numpy_riddles_solutions.html
+                  https://fturci.github.io/intro-coding-data-analysis-mirror/11/exercises_python_riddles_solutions.html
+Everything so far: https://fturci.github.io/intro-coding-data-analysis-mirror
+
+After the break we start on pandas, the library that turns Python into a spreadsheet you can program. Have a good winter break.
+
+The teaching team

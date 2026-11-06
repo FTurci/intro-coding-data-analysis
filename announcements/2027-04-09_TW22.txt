@@ -1,0 +1,18 @@
+Subject: Week 22 - Reflections: where to go from here
+
+Hi all,
+
+Welcome back from the spring break. This is the last week of new material, so we look back at what you've learned and ahead to what comes next.
+
+We cover setting up Python on your own computer with Anaconda (and options for more advanced users), and then step back to the bigger picture: analysing data, parametrising it, and building algorithms and models.
+
+The revision exercises pull the year together: custom plot styles, saving figures, dual-axis plots, random numbers, datetime filtering, how NaN spreads through a calculation, and a first look at scipy for optimisation and sampling from distributions.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/21/lecture_reflections.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/21/exercises_reflections.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Project 4 is due on Wednesday 21 April at 12pm.
+
+See you on Monday,
+The teaching team

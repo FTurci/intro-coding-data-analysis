@@ -1,0 +1,20 @@
+Subject: Week 9 - Your data deserves a picture: introducing matplotlib
+
+Hi all,
+
+So far your numbers have lived in arrays and print statements. This week they get to be seen.
+
+Week 9 is all about matplotlib, Python's workhorse plotting library and the one behind most of the figures in the papers you will read. You will learn how a figure is put together (Figure, Axes, and the "anatomy" of a plot), then style it properly: labels, legends, line styles and markers. After that you'll look at other plot types too.
+
+In the exercises you will read data from text files (simulated concentrations of two species in a first-order reaction, run at three different rate constants) and turn them into a figure you would be happy to put in a lab report. And if you finish early, there is a festive bonus notebook where you decorate a tree and a snowman, using nothing but plotting commands.
+
+Also out now: solutions to last week's "Working with NumPy" exercises.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/09/lecture_intro_matplotlib.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/09/exercises_plotting_data_from_file.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Project 2: assessment information will be released on Wednesday 18 November at 12pm.
+
+See you on Monday,
+The teaching team

@@ -1,0 +1,14 @@
+Subject: Week 23 - Drop-in session and Project 4 deadline
+
+Hi all,
+
+This is the final week. There is no new material, just a drop-in session, so bring your Project 4 questions, your stubborn bugs and anything from the year you'd like to go over again.
+
+The solutions to last week's revision exercises are now on the website:
+https://fturci.github.io/intro-coding-data-analysis-mirror/21/exercises_reflections-solutions.html
+
+Project 4 deadline: Wednesday 21 April at 12pm.
+
+Thank you for a great year. You started with data types and if statements, and you can now clean, analyse, fit, plot and write up real data. Keep coding.
+
+The teaching team

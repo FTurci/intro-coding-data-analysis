@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Install:   cp uk.ac.bristol.fturci.course-release.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/uk.ac.bristol.fturci.course-release.plist
+     Uninstall: launchctl bootout gui/$(id -u)/uk.ac.bristol.fturci.course-release
+     If the Mac is asleep at 14:00 Friday, launchd runs the job on wake; if it is shut down, the run is skipped. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>uk.ac.bristol.fturci.course-release</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/ft14968/Repos/intro-coding-data-analysis/release_cron.sh</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>5</integer>
+        <key>Hour</key>
+        <integer>14</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/ft14968/Library/Logs/course-release/launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/ft14968/Library/Logs/course-release/launchd.log</string>
+</dict>
+</plist>

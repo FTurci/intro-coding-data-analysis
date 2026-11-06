@@ -1,0 +1,18 @@
+Subject: Week 13 - Welcome back: meet pandas
+
+Hi all,
+
+Welcome back. This term is all about real, messy, tabular data, and the tool for that is pandas.
+
+This week you'll meet the DataFrame, a table with labelled rows and columns that you can select from, compute with, filter and summarise in a single line. You'll add new columns, filter on several conditions at once and read data directly from CSV files.
+
+The exercises use three real datasets: restaurant bills and tips (who tips most?), the classic iris flower measurements, and a final challenge with a dataset of planets.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/13/lecture_pandas.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/13/exercises_pandas_basics.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Project 2 feedback is released this week.
+
+See you on Monday,
+The teaching team

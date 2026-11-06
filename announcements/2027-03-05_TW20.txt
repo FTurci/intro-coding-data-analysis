@@ -1,0 +1,20 @@
+Subject: Week 20 - Introduction to software engineering: write code you can reuse
+
+Hi all,
+
+Your notebooks are getting long. This week you'll learn how to stop copy-pasting the same function from one notebook to the next.
+
+We introduce modules: putting functions in a .py file and importing them into a notebook, exploring what a module contains, and the classic issue of a notebook still using an old version of a module after you've edited it (and how to fix that). We will also cover catching exceptions, so that your code fails gracefully and doesn't crash halfway through an analysis.
+
+In the exercises you build a small plotting module of your own, including shaded error bands, and use it from a notebook.
+
+Also out now: solutions to last week's curve-fitting exercises.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/19/lecture_modularisation.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/19/exercises_modularisation.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+Project 3 feedback is released this week.
+
+See you on Monday,
+The teaching team

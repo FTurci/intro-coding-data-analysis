@@ -1,0 +1,16 @@
+Subject: Week 19 - Curve fitting: from data to physical laws
+
+Hi all,
+
+Measurements are noisy, but the laws behind them aren't. This week is about getting from one to the other.
+
+We start with systems of linear equations, build linear models from data, then move on to polynomial fits with NumPy's polyfit. Most importantly, we ask how much to trust the fitted parameters: estimating errors from the fit itself, and by bootstrapping.
+
+In the exercises you'll learn gravity from data. You will fit a model to measurements, check it against held-out test points and, in the extended exercise, go beyond polynomials.
+
+Lecture:   https://fturci.github.io/intro-coding-data-analysis-mirror/18/lecture_curve_fitting.html
+Exercises: https://fturci.github.io/intro-coding-data-analysis-mirror/18/exercises_curve_fitting.html
+Notebooks: https://github.com/FTurci/intro-coding-data-analysis-mirror
+
+See you on Monday,
+The teaching team
