@@ -1,6 +1,7 @@
 ---
 title: 'Week 5: Solutions'
-jupyter: python3
+resources:
+    - src
 ---
 
 
@@ -14,7 +15,7 @@ This notebook presents solutions to the Week 5 challenges in `Data Science`, `Ph
  - [Challenge 2: Physics](./week_05_physics.qmd)
  - [Challenge 3: Chemistry](./week_05_chemistry.qmd)
  
- - [**Solutions**](./week_04_solutions_demonstrator_version.qmd)
+ - [**Solutions**](./week_05_solutions_demonstrator_version.qmd)
      - [Challenge 1: Data Science](#Challenge-1:-Data-Science)
      - [Challenge 2: Physics](#Challenge-2:-Physics)
      - [Challenge 3: Chemistry](#Challenge-3:-Chemistry)
@@ -580,10 +581,7 @@ print(overall_mean)
 To run the solutions for this challenge you must first run the below code.
 
 ```{pyodide}
-import os
-os.chdir('/home/jovyan/SCIF10002-2025.git/05/src')
-
-from get_periodic_table import *
+from src.get_periodic_table import *
 
 periodic_table = get_periodic_table()
 ```
