@@ -358,23 +358,11 @@
     "text": "Exercise 10: Challenge - Planets Dataset\nLet’s work with a dataset about planets in our solar system.\n\n\n\n\n\n\nThis dataset contains information about discovered exoplanets (planets outside our solar system).\nChallenge tasks:\n\nHow many planets were discovered in the year 2010?\nWhat is the most common discovery method?\nCalculate the average orbital period for all planets (note: there may be missing values)\nFilter to show planets discovered by the “Transit” method with an orbital period less than 10 days\nCreate a new column called “discovery_decade” that shows which decade each planet was discovered (e.g., 2000s, 2010s)\n\nHint: You can use integer division: (year // 10) * 10 to get the decade\n\nWhat percentage of all planets were discovered using the “Radial Velocity” method?\n\n\nSolution 10"
   },
   {
-    "objectID": "13/exercises_pandas_basics.html",
-    "href": "13/exercises_pandas_basics.html",
-    "title": "Pandas Basics",
-    "section": "",
-    "text": "First, let’s import the necessary libraries:",
-    "crumbs": [
-      "Home",
-      "13 `pandas` series and data frames",
-      "Pandas Basics"
-    ]
-  },
-  {
     "objectID": "13/exercises_pandas_basics.html#setup",
     "href": "13/exercises_pandas_basics.html#setup",
     "title": "Pandas Basics",
-    "section": "",
-    "text": "First, let’s import the necessary libraries:",
+    "section": "Setup",
+    "text": "Setup\nFirst, let’s import the necessary libraries:",
     "crumbs": [
       "Home",
       "13 `pandas` series and data frames",
@@ -809,6 +797,13 @@
     "text": "Code\n\n\n\n\n\nIntro to Data Types - Exercises\nThe following exercises serve as self-assessment of your prior knowledge.\nExplore them to discover, recall or deepen your knowledge of basic Python structures and constructs.\n\nBeginner\nIntermediate\nAdvanced\n\nThere is no requirement to succeed at all of them. Come back to these over time to check the progression of your understanding."
   },
   {
+    "objectID": "01/week_01_slides.html#week-1-introduction-and-data-types",
+    "href": "01/week_01_slides.html#week-1-introduction-and-data-types",
+    "title": "Introduction to Coding and Data Analysis for Scientists",
+    "section": "Week 1: Introduction and Data Types",
+    "text": "Week 1: Introduction and Data Types"
+  },
+  {
     "objectID": "01/week_01_slides.html#todays-lecture",
     "href": "01/week_01_slides.html#todays-lecture",
     "title": "Introduction to Coding and Data Analysis for Scientists",
@@ -1038,6 +1033,13 @@
     ]
   },
   {
+    "objectID": "08/slides_working_with_numpy.html#indexing-and-random-data-generation",
+    "href": "08/slides_working_with_numpy.html#indexing-and-random-data-generation",
+    "title": "Working with NumPy Arrays",
+    "section": "Indexing and Random Data Generation",
+    "text": "Indexing and Random Data Generation"
+  },
+  {
     "objectID": "08/slides_working_with_numpy.html#overview",
     "href": "08/slides_working_with_numpy.html#overview",
     "title": "Working with NumPy Arrays",
@@ -1108,13 +1110,6 @@
     "text": "Summary\n\nIndexing: Integer, slicing, boolean\nViews vs Copies: Slicing creates views\nGeneration: arange, linspace, filled arrays\nRandom: Seed for reproducibility, pre-allocate for speed"
   },
   {
-    "objectID": "08/exercises_lecture_working_with_numpy_solutions.html",
-    "href": "08/exercises_lecture_working_with_numpy_solutions.html",
-    "title": "Working with NumPy",
-    "section": "",
-    "text": "Create a 1D NumPy array arr of integers from 10 to 19. Access the element at index 3."
-  },
-  {
     "objectID": "08/exercises_lecture_working_with_numpy_solutions.html#exercise-9-problem-solving-with-numpy",
     "href": "08/exercises_lecture_working_with_numpy_solutions.html#exercise-9-problem-solving-with-numpy",
     "title": "Working with NumPy",
@@ -1129,18 +1124,11 @@
     "text": "How can we use what we have learnt in the past few workshops to read data from a file? And how can we plot this?\nOne way to then plot this data would be to extract the index and/or multiple columns we are interested in plotting and use matplotlib as we have done before.\nAs an example, we’ll look at a new data file. This contains a simulation of the (fractional) concentration change for two species in a reaction, “A” and “B” where \\(A \\rightarrow B\\).\n\n\n\n\n\n\nIf we open this file more directly in Python when we looked at a text file) we can take quick look at the contents to see what this looks like:\n\n\n\n\n\n\nFrom printing out the first 200 characters, we can see this looks like a table of data with each column separated by spaces. This looks nicely formatted with a title row including the column names and no extra header rows.\nWe will see in the next year that there are dedicate packages to manipulate large tabulated files. However, for now we can exploit numpy as a quick and effective way to read such input.\n\n\n\n\n\n\nThis is a special kind of array called a structured array, because it has named fields. You can check this by querying the subproperties of the array:\n\n\n\n\n\n\nThese various names are the fields of the array, corresponding to the columns in the file. This syntax is reminiscent of what we have seen in the case of dictionaries, where keys are used to specific other objects stored in the dictionary.\n\n\n\n\n\n\nThis data also has a column for “Time” as the number of seconds elapsed.\n\n\n\n\n\n\nTo create a plot for time vs concentration of A, we can extract this data from our array\n\n\n\n\n\n\nWe could then use matplotlib to plot this:\n\n\n\n\n\n\nThis simulation shows a clean relationship as concentration decreases over time (in an exponential way).\nSuppose we want to filter our data and plot only concentrations less than 0.5. We can simply create a boolean array that masks the invalid data.\n\n\n\n\n\n\nHere we have filtered our data to include all fractional concentrations less than (or equal to) 0.5. Notice we have also matched our time values to plot to these concentrations by extracting the index from our new array concentration_A_low.\n\n\n\n\n\n\nYou can also see the slope is similiar (in fact it is the same) between our unfiltered and filtered data (this is due to the exponential relationship).\n\n\nExercise\n\nRe-plot the un-filtered graph created above and add another line to show concentration of B vs time from the data_kinetic_k0005 array on the same plot.\n\n\nCan you include a label for A and B?\n\n\n\n\n\n\n\n\nCalculate the the sum of the concentrations for these two columns (A and B).\n\n\n\n\n\n\n\n\nRe-plot the graph created in the previous question and add this sum as a third line.\n\n\nConsider: What does this sum tell us about “A” is decaying into “B”?\n\n\n\n\n\n\n\n\nWe add the sum of concentrations (A+B) as a third line to the plot. This sum remains very close to 1 throughout the reaction, indicating that as “A” decays, it is converted into “B” without significant loss or gain of total concentration. This demonstrates conservation of mass in the reaction: all of “A” is accounted for as it becomes “B”."
   },
   {
-    "objectID": "09/slides_intro_matplotlib.html",
-    "href": "09/slides_intro_matplotlib.html",
-    "title": "Introduction to Matplotlib",
-    "section": "",
-    "text": "Project 2 is being released this week (Wednesday 19 at 12h00)\nThe tasks require you to solve a scientific problem and complete a template Notebook.\nYou will have to write some code and some reflections on your code\nNo use of autograding: follow the instructions on Blackboard\n\nDownload from Blackboard\nUpload to Noteable for editing\nComplete the asssignment\nDownload and upload back to the submission point on Blackboard\n\nThe assignment will be marked by your tutors."
-  },
-  {
     "objectID": "09/slides_intro_matplotlib.html#before-we-start",
     "href": "09/slides_intro_matplotlib.html#before-we-start",
     "title": "Introduction to Matplotlib",
-    "section": "",
-    "text": "Project 2 is being released this week (Wednesday 19 at 12h00)\nThe tasks require you to solve a scientific problem and complete a template Notebook.\nYou will have to write some code and some reflections on your code\nNo use of autograding: follow the instructions on Blackboard\n\nDownload from Blackboard\nUpload to Noteable for editing\nComplete the asssignment\nDownload and upload back to the submission point on Blackboard\n\nThe assignment will be marked by your tutors."
+    "section": "Before we start",
+    "text": "Before we start\n\nProject 2 release\n\nProject 2 is being released this week (Wednesday 19 at 12h00)\nThe tasks require you to solve a scientific problem and complete a template Notebook.\nYou will have to write some code and some reflections on your code\nNo use of autograding: follow the instructions on Blackboard\n\nDownload from Blackboard\nUpload to Noteable for editing\nComplete the asssignment\nDownload and upload back to the submission point on Blackboard\n\nThe assignment will be marked by your tutors."
   },
   {
     "objectID": "09/slides_intro_matplotlib.html#before-we-start-1",
@@ -1294,23 +1282,11 @@
     ]
   },
   {
-    "objectID": "07/lecture_intro_numpy.html",
-    "href": "07/lecture_intro_numpy.html",
-    "title": "The numpy module",
-    "section": "",
-    "text": "A collection of many functions is called a module. One of the most useful modules in Python is called numpy (numerical Python) – it contains many functions to deal with numerical programming. This is technically an extension to the Core Python functionality we’ve been focussing on so far but now comes as standard in most Python installations.\nThe numpy module builds on the core functionality but also adds additional features including:\n\nIt is performant which means it is well optimised\nIt offers additional numerical computing tools\nIt adds an additional object called an n-dimensional array\n\n\n\nOne thing we can use the numpy module for is to create a new object called a numpy array. This is another data structure, in addition to the in-built Python types we’ve been learning about, and is similiar to a list.\n\n\n\nNumpy arrays\n\nNumpy module (and arrays) are a Python extension (but often come as standard)  Ordered  Mutable  Less flexible - One data type per array  Allows implicit element-wise operations  Generally quicker (optimised) More memory efficient\n\nLists\n\nLists are part of Python in-built functionality  Ordered  Mutable  Very flexible - All types in any list  Needs explicit element-wise operations  Generally slower performance Less memory efficient\n\n\nWhen using these objects, list objects are highly flexible, in both content and shape whereas numpy.array objects are much more strict and require every item to be the same type and often work best when they have a consistent shape (e.g. 2x3 grid).\n\n\n\nnumpy.array objects are mutable, ordered container objects but must contain a specific object type and have n-dimensional shape.\nTo use the numpy module we first need to import it.\n\n\n\n\n\n\nThe as part of this import statement gives us a shorthand to use in the code when we want to access numpy, in this case np. This is the convention most often used for the numpy module. import statements themselves are the way we access additional Python modules such as numpy or matplotlib.\nOne way to create a numpy.array is from a list:\n\n\n\n\n\n\nwhere we need the np. at the start of the function to tell python to access the numpy module.\nWe can also index and slice numpy.arrays in a similar way to other iterable objects (i.e. objects with length like lists):\n\n\n\n\n\n\nAnd a numpy.array has an additional properties (attributes) called dtype which tells us what is contained within the array and shape which tells us the dimensions of the array.\n\n\n\n\n\n\n\n\n\nThe numpy module itself also provides some additional tools and syntax to complete simple operations more succinctly. For instance, we’ve shown before one way to act on every item in a list using a for loop:\n\n\n\n\n\n\nThere is actually a short hand for creating a new list using a for loop for very simple operations called a list comprehension.\n\n\n\n\n\n\nBut this is still more complex than using a numpy.array, where the same operation can be performed using an operator directly on the whole array:\n\n\n\n\n\n\n\n\n\nFor large numbers of elements the time difference between operations using lists and numpy.arrays can start to be measurable. We can quickly check this my importing the time module:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComparing the two operations we can see that performing this operation with the list takes longer than within a numpy.array (this is highly variable though):\n\n\n\n\n\n\nYou may recall, when we first introduced list and dict objects, we also mentioned other Python objects which were similar but with some differences in functionality (tuple and set objects). In Python, as in many languages, there are often many tools which can be used to complete a task and it’s up to you to choose the correct tool for the job. Overall, list objects may be more appropriate when you need to store a set of strings or if you don’t know the number of elements in advance (appending to a list is faster than appending to an numpy.array due to the way the data is stored in memory). Whereas numpy.array objects would be more appropriate when performance is a factor or for simpler numerical operations.",
-    "crumbs": [
-      "Home",
-      "07 Introduction to NumPy",
-      "The `numpy` module"
-    ]
-  },
-  {
     "objectID": "07/lecture_intro_numpy.html#what-is-the-numpy-module",
     "href": "07/lecture_intro_numpy.html#what-is-the-numpy-module",
     "title": "The numpy module",
-    "section": "",
-    "text": "A collection of many functions is called a module. One of the most useful modules in Python is called numpy (numerical Python) – it contains many functions to deal with numerical programming. This is technically an extension to the Core Python functionality we’ve been focussing on so far but now comes as standard in most Python installations.\nThe numpy module builds on the core functionality but also adds additional features including:\n\nIt is performant which means it is well optimised\nIt offers additional numerical computing tools\nIt adds an additional object called an n-dimensional array\n\n\n\nOne thing we can use the numpy module for is to create a new object called a numpy array. This is another data structure, in addition to the in-built Python types we’ve been learning about, and is similiar to a list.\n\n\n\nNumpy arrays\n\nNumpy module (and arrays) are a Python extension (but often come as standard)  Ordered  Mutable  Less flexible - One data type per array  Allows implicit element-wise operations  Generally quicker (optimised) More memory efficient\n\nLists\n\nLists are part of Python in-built functionality  Ordered  Mutable  Very flexible - All types in any list  Needs explicit element-wise operations  Generally slower performance Less memory efficient\n\n\nWhen using these objects, list objects are highly flexible, in both content and shape whereas numpy.array objects are much more strict and require every item to be the same type and often work best when they have a consistent shape (e.g. 2x3 grid).\n\n\n\nnumpy.array objects are mutable, ordered container objects but must contain a specific object type and have n-dimensional shape.\nTo use the numpy module we first need to import it.\n\n\n\n\n\n\nThe as part of this import statement gives us a shorthand to use in the code when we want to access numpy, in this case np. This is the convention most often used for the numpy module. import statements themselves are the way we access additional Python modules such as numpy or matplotlib.\nOne way to create a numpy.array is from a list:\n\n\n\n\n\n\nwhere we need the np. at the start of the function to tell python to access the numpy module.\nWe can also index and slice numpy.arrays in a similar way to other iterable objects (i.e. objects with length like lists):\n\n\n\n\n\n\nAnd a numpy.array has an additional properties (attributes) called dtype which tells us what is contained within the array and shape which tells us the dimensions of the array.\n\n\n\n\n\n\n\n\n\nThe numpy module itself also provides some additional tools and syntax to complete simple operations more succinctly. For instance, we’ve shown before one way to act on every item in a list using a for loop:\n\n\n\n\n\n\nThere is actually a short hand for creating a new list using a for loop for very simple operations called a list comprehension.\n\n\n\n\n\n\nBut this is still more complex than using a numpy.array, where the same operation can be performed using an operator directly on the whole array:\n\n\n\n\n\n\n\n\n\nFor large numbers of elements the time difference between operations using lists and numpy.arrays can start to be measurable. We can quickly check this my importing the time module:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComparing the two operations we can see that performing this operation with the list takes longer than within a numpy.array (this is highly variable though):\n\n\n\n\n\n\nYou may recall, when we first introduced list and dict objects, we also mentioned other Python objects which were similar but with some differences in functionality (tuple and set objects). In Python, as in many languages, there are often many tools which can be used to complete a task and it’s up to you to choose the correct tool for the job. Overall, list objects may be more appropriate when you need to store a set of strings or if you don’t know the number of elements in advance (appending to a list is faster than appending to an numpy.array due to the way the data is stored in memory). Whereas numpy.array objects would be more appropriate when performance is a factor or for simpler numerical operations.",
+    "section": "What is the numpy module?",
+    "text": "What is the numpy module?\nA collection of many functions is called a module. One of the most useful modules in Python is called numpy (numerical Python) – it contains many functions to deal with numerical programming. This is technically an extension to the Core Python functionality we’ve been focussing on so far but now comes as standard in most Python installations.\nThe numpy module builds on the core functionality but also adds additional features including:\n\nIt is performant which means it is well optimised\nIt offers additional numerical computing tools\nIt adds an additional object called an n-dimensional array\n\n\nNumpy arrays vs lists\nOne thing we can use the numpy module for is to create a new object called a numpy array. This is another data structure, in addition to the in-built Python types we’ve been learning about, and is similiar to a list.\n\n\n\nNumpy arrays\n\nNumpy module (and arrays) are a Python extension (but often come as standard)  Ordered  Mutable  Less flexible - One data type per array  Allows implicit element-wise operations  Generally quicker (optimised) More memory efficient\n\nLists\n\nLists are part of Python in-built functionality  Ordered  Mutable  Very flexible - All types in any list  Needs explicit element-wise operations  Generally slower performance Less memory efficient\n\n\nWhen using these objects, list objects are highly flexible, in both content and shape whereas numpy.array objects are much more strict and require every item to be the same type and often work best when they have a consistent shape (e.g. 2x3 grid).\n\n\nNumpy arrays\nnumpy.array objects are mutable, ordered container objects but must contain a specific object type and have n-dimensional shape.\nTo use the numpy module we first need to import it.\n\n\n\n\n\n\nThe as part of this import statement gives us a shorthand to use in the code when we want to access numpy, in this case np. This is the convention most often used for the numpy module. import statements themselves are the way we access additional Python modules such as numpy or matplotlib.\nOne way to create a numpy.array is from a list:\n\n\n\n\n\n\nwhere we need the np. at the start of the function to tell python to access the numpy module.\nWe can also index and slice numpy.arrays in a similar way to other iterable objects (i.e. objects with length like lists):\n\n\n\n\n\n\nAnd a numpy.array has an additional properties (attributes) called dtype which tells us what is contained within the array and shape which tells us the dimensions of the array.\n\n\n\n\n\n\n\n\nElement-wise operations\nThe numpy module itself also provides some additional tools and syntax to complete simple operations more succinctly. For instance, we’ve shown before one way to act on every item in a list using a for loop:\n\n\n\n\n\n\nThere is actually a short hand for creating a new list using a for loop for very simple operations called a list comprehension.\n\n\n\n\n\n\nBut this is still more complex than using a numpy.array, where the same operation can be performed using an operator directly on the whole array:\n\n\n\n\n\n\n\n\nOperation speed\nFor large numbers of elements the time difference between operations using lists and numpy.arrays can start to be measurable. We can quickly check this my importing the time module:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComparing the two operations we can see that performing this operation with the list takes longer than within a numpy.array (this is highly variable though):\n\n\n\n\n\n\nYou may recall, when we first introduced list and dict objects, we also mentioned other Python objects which were similar but with some differences in functionality (tuple and set objects). In Python, as in many languages, there are often many tools which can be used to complete a task and it’s up to you to choose the correct tool for the job. Overall, list objects may be more appropriate when you need to store a set of strings or if you don’t know the number of elements in advance (appending to a list is faster than appending to an numpy.array due to the way the data is stored in memory). Whereas numpy.array objects would be more appropriate when performance is a factor or for simpler numerical operations.",
     "crumbs": [
       "Home",
       "07 Introduction to NumPy",
@@ -1833,6 +1809,13 @@
     ]
   },
   {
+    "objectID": "21/exercises_reflections-solutions.html#exercise-1-customising-plot-styles",
+    "href": "21/exercises_reflections-solutions.html#exercise-1-customising-plot-styles",
+    "title": "Revision exercises — Solutions",
+    "section": "Exercise 1: Customising Plot Styles",
+    "text": "Exercise 1: Customising Plot Styles"
+  },
+  {
     "objectID": "21/exercises_reflections-solutions.html#exercise-2-saving-figures",
     "href": "21/exercises_reflections-solutions.html#exercise-2-saving-figures",
     "title": "Revision exercises — Solutions",
@@ -2034,32 +2017,32 @@
     "text": "Exercise 5\nNow you can create your own modularised plotting function. The problem you want to solve is to take input data in x and y sequences and construct a funciton that plots the data together with an arbitrary polynomial fit of specified degree. You can use numpy.polyfit() to compute the polynomial coefficients and numpy.polyval() to create a polynomial function that can be evaluated at any x value.\nSteps\n\nWrite the function in the notebook first, and experiment a bit\nMove the function to plot_example.py and test it in this notebook.\nMake sure that you have added suitable error handling to your function, and test that it works by calling the function with wrong inputs.\nMake sure that you have added a docstring to your function, and test that it is informative and clear by calling help(your_function_name).\n\n\nSuccess check Test the function with some synthetic data.\nThen test it again with a real dataset, by taking the UK time series from the Energy per person dataset from Our World in Data here below.\n\n\n\n\n\n\n\nSolution: Plot with polynomial fit\nHere’s the complete function with docstring, validation, and error handling:\n\n\n\n\n\n\n\n\nTest 1: Synthetic data (with error handling)\n\n\n\n\n\n\n\n\nTest 2: Error handling\n\n\n\n\n\n\n\n\nTest 3: Real-world UK energy data"
   },
   {
-    "objectID": "10/exercises_part2_solutions.html",
-    "href": "10/exercises_part2_solutions.html",
+    "objectID": "10/exercises_part2_solutions.html#pair-programming-part-2",
+    "href": "10/exercises_part2_solutions.html#pair-programming-part-2",
     "title": "Answers",
-    "section": "",
-    "text": "One application for using a geometrical mask, like you have been developing, is when looking at images containing real objects like galaxies. In this case we have accessed a galaxy image as a png file. In reality, there are more specific file formats traditionally used to store this type of astronomical data but the principle is similar.\nWe can open the image of the galaxy using the following code. This uses a module called pillow (imported as PIL) which understands how to read image files and we can import the Image sub-module to open this file. We can convert that image into a numpy array object.\n\n\n\n\n\n\nIf we look at the shape of this image data we can see that is is 3D - it has height and width but also three entries for colour: Red, Green and Blue (RGB).\n\n\n\n\n\n\nAs we did when plotting the mask, we can use a matplotlib function called imshow() to display this image, but this time it knows how to interpret the three colour channels to display an image with colour.\n\n\n\n\n\n\nThis is sprial galaxy NGC 253, also known as the Sculpter Galaxy. If we wanted to mask this image so that only the pixels related to the galaxy remain, we can do so using a geometrical mask for an ellipse - similiar to the circular mask you have been developing but with a few additional parameters needed.\n\n\n\nThe inside_ellipse function defined below will allow you to check whether an (x, y) value is inside an ellipse with the supplied parameters. As we’ve seen in previous weeks, functions can be used to avoid having to repeat code.\n\n\n\n\n\n\n\n\nTo understand the parameters that can be passed to the inside_ellipse() function we need to consider the form of an ellipse. The equation govering the edge of an ellipse is similiar to a circle but instead of one radius, \\(r\\), there are now two parameters \\(a\\) and \\(b\\) defined as the semi-major and semi-minor axes (naming can be the other way round depending on which is larger).\nFor an ellipse centred at (\\(x_{0}\\), \\(y_{0}\\)) and with the semi-major axis parallel to the x-axis the equation of the edge of the ellipse would be:\n\\[ \\frac{(x-x_0)^2}{a^2} + \\frac{(y-y_0)^2}{b^2} = 1 \\]\nThis would look something like:\n\nHowever, for our example we also need to consider an ellipse at an angle away from the x-axis, alpha (\\(\\alpha\\)). The edge for this ellipse can be calculated using the full equation:\n\\[ \\frac{((x-x_0)\\cos\\alpha + (y-y_0)\\sin\\alpha)^2}{a^2} + \\frac{((x-x_0)\\sin\\alpha - (y-y_0)\\cos\\alpha)^2}{b^2} = 1 \\]\nThis would look like:\n\nThe parameters needed to use inside_ellipse function are: the centre of the ellipse, the semi-major and semi-minor axes and the angle, \\(\\alpha\\). For example:\n\n\n\n\n\n\n\n\n\n\nFor our example of the galaxy the parameters for a suitable ellipse are as follows:\n\ncentre position \\(x_0\\), \\(y_0\\) at (500, 470)\nsemi-major axis, \\(a\\), of 365\nsemi-minor axis, \\(b\\), of 70\nangle alpha, \\(\\alpha\\), of 38 degrees\n\n\nUse the inside_ellipse function to create an elliptical mask which could be used to mask the galaxy image so only the galaxy is included.\nApply this mask to each of the (R, G, B) channels of the image im (recall this is a 3D np.array object). Call the masked image im_masked.\n\nAs above, you can use the plotting code below which uses the matplotlib function imshow() to plot the 3D im_masked object as a colour image (or to plot a 2D image for one colour channel).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNow that we have masked out just the pixels related to the galaxy, one parameter we can derive is to calculate the galaxy brightness for a particular colour. Normally, this would not be done from an RGB image but we can use this to make an approximation.\nThe magnitude of an object is given by the equation:\n\\[ m_{AB} = -2.5\\log_{10}(f_v) + 8.90 \\]\nwhere: - \\(m_{AB}\\) is the magnitude (on the AB scale) - \\(f_v\\) is the spectral flux density (in units of Jansky, \\(Jy\\))\n\n\n\nWe can calculate an approximation of the spectral flux density, \\(f_{v}\\), by summing the pixel values from our image and by applying a scale factor of \\(2.8\\times10^{-7}\\).\nFrom your masked image of the galaxy, and using the details above, calculate an approximation of the magnitude of the Blue channel (the third channel) from this image.\nHow does this compare to the true value for “B (AB)”? - available here: http://simbad.u-strasbg.fr/simbad/sim-id?Ident=NGC+253&jsessionid=262A420D60A8A4D72D3384528AA0980A.main\nHint: - Additional numpy functions which will be useful: - sum() - https://numpy.org/doc/stable/reference/generated/numpy.sum.html - log10() - https://numpy.org/doc/stable/reference/generated/numpy.log10.html"
+    "section": "Pair programming: part 2",
+    "text": "Pair programming: part 2"
   },
   {
     "objectID": "10/exercises_part2_solutions.html#masking-a-galaxy",
     "href": "10/exercises_part2_solutions.html#masking-a-galaxy",
     "title": "Answers",
-    "section": "",
-    "text": "One application for using a geometrical mask, like you have been developing, is when looking at images containing real objects like galaxies. In this case we have accessed a galaxy image as a png file. In reality, there are more specific file formats traditionally used to store this type of astronomical data but the principle is similar.\nWe can open the image of the galaxy using the following code. This uses a module called pillow (imported as PIL) which understands how to read image files and we can import the Image sub-module to open this file. We can convert that image into a numpy array object.\n\n\n\n\n\n\nIf we look at the shape of this image data we can see that is is 3D - it has height and width but also three entries for colour: Red, Green and Blue (RGB).\n\n\n\n\n\n\nAs we did when plotting the mask, we can use a matplotlib function called imshow() to display this image, but this time it knows how to interpret the three colour channels to display an image with colour.\n\n\n\n\n\n\nThis is sprial galaxy NGC 253, also known as the Sculpter Galaxy. If we wanted to mask this image so that only the pixels related to the galaxy remain, we can do so using a geometrical mask for an ellipse - similiar to the circular mask you have been developing but with a few additional parameters needed."
+    "section": "Masking a galaxy",
+    "text": "Masking a galaxy\nOne application for using a geometrical mask, like you have been developing, is when looking at images containing real objects like galaxies. In this case we have accessed a galaxy image as a png file. In reality, there are more specific file formats traditionally used to store this type of astronomical data but the principle is similar.\nWe can open the image of the galaxy using the following code. This uses a module called pillow (imported as PIL) which understands how to read image files and we can import the Image sub-module to open this file. We can convert that image into a numpy array object.\n\n\n\n\n\n\nIf we look at the shape of this image data we can see that is is 3D - it has height and width but also three entries for colour: Red, Green and Blue (RGB).\n\n\n\n\n\n\nAs we did when plotting the mask, we can use a matplotlib function called imshow() to display this image, but this time it knows how to interpret the three colour channels to display an image with colour.\n\n\n\n\n\n\nThis is sprial galaxy NGC 253, also known as the Sculpter Galaxy. If we wanted to mask this image so that only the pixels related to the galaxy remain, we can do so using a geometrical mask for an ellipse - similiar to the circular mask you have been developing but with a few additional parameters needed."
   },
   {
     "objectID": "10/exercises_part2_solutions.html#creating-an-elliptical-mask",
     "href": "10/exercises_part2_solutions.html#creating-an-elliptical-mask",
     "title": "Answers",
-    "section": "",
-    "text": "The inside_ellipse function defined below will allow you to check whether an (x, y) value is inside an ellipse with the supplied parameters. As we’ve seen in previous weeks, functions can be used to avoid having to repeat code.\n\n\n\n\n\n\n\n\nTo understand the parameters that can be passed to the inside_ellipse() function we need to consider the form of an ellipse. The equation govering the edge of an ellipse is similiar to a circle but instead of one radius, \\(r\\), there are now two parameters \\(a\\) and \\(b\\) defined as the semi-major and semi-minor axes (naming can be the other way round depending on which is larger).\nFor an ellipse centred at (\\(x_{0}\\), \\(y_{0}\\)) and with the semi-major axis parallel to the x-axis the equation of the edge of the ellipse would be:\n\\[ \\frac{(x-x_0)^2}{a^2} + \\frac{(y-y_0)^2}{b^2} = 1 \\]\nThis would look something like:\n\nHowever, for our example we also need to consider an ellipse at an angle away from the x-axis, alpha (\\(\\alpha\\)). The edge for this ellipse can be calculated using the full equation:\n\\[ \\frac{((x-x_0)\\cos\\alpha + (y-y_0)\\sin\\alpha)^2}{a^2} + \\frac{((x-x_0)\\sin\\alpha - (y-y_0)\\cos\\alpha)^2}{b^2} = 1 \\]\nThis would look like:\n\nThe parameters needed to use inside_ellipse function are: the centre of the ellipse, the semi-major and semi-minor axes and the angle, \\(\\alpha\\). For example:\n\n\n\n\n\n\n\n\n\n\nFor our example of the galaxy the parameters for a suitable ellipse are as follows:\n\ncentre position \\(x_0\\), \\(y_0\\) at (500, 470)\nsemi-major axis, \\(a\\), of 365\nsemi-minor axis, \\(b\\), of 70\nangle alpha, \\(\\alpha\\), of 38 degrees\n\n\nUse the inside_ellipse function to create an elliptical mask which could be used to mask the galaxy image so only the galaxy is included.\nApply this mask to each of the (R, G, B) channels of the image im (recall this is a 3D np.array object). Call the masked image im_masked.\n\nAs above, you can use the plotting code below which uses the matplotlib function imshow() to plot the 3D im_masked object as a colour image (or to plot a 2D image for one colour channel)."
+    "section": "Creating an elliptical mask",
+    "text": "Creating an elliptical mask\nThe inside_ellipse function defined below will allow you to check whether an (x, y) value is inside an ellipse with the supplied parameters. As we’ve seen in previous weeks, functions can be used to avoid having to repeat code.\n\n\n\n\n\n\n\nEquations for an ellipse\nTo understand the parameters that can be passed to the inside_ellipse() function we need to consider the form of an ellipse. The equation govering the edge of an ellipse is similiar to a circle but instead of one radius, \\(r\\), there are now two parameters \\(a\\) and \\(b\\) defined as the semi-major and semi-minor axes (naming can be the other way round depending on which is larger).\nFor an ellipse centred at (\\(x_{0}\\), \\(y_{0}\\)) and with the semi-major axis parallel to the x-axis the equation of the edge of the ellipse would be:\n\\[ \\frac{(x-x_0)^2}{a^2} + \\frac{(y-y_0)^2}{b^2} = 1 \\]\nThis would look something like:\n\nHowever, for our example we also need to consider an ellipse at an angle away from the x-axis, alpha (\\(\\alpha\\)). The edge for this ellipse can be calculated using the full equation:\n\\[ \\frac{((x-x_0)\\cos\\alpha + (y-y_0)\\sin\\alpha)^2}{a^2} + \\frac{((x-x_0)\\sin\\alpha - (y-y_0)\\cos\\alpha)^2}{b^2} = 1 \\]\nThis would look like:\n\nThe parameters needed to use inside_ellipse function are: the centre of the ellipse, the semi-major and semi-minor axes and the angle, \\(\\alpha\\). For example:\n\n\n\n\n\n\n\n\n\nExercise B\nFor our example of the galaxy the parameters for a suitable ellipse are as follows:\n\ncentre position \\(x_0\\), \\(y_0\\) at (500, 470)\nsemi-major axis, \\(a\\), of 365\nsemi-minor axis, \\(b\\), of 70\nangle alpha, \\(\\alpha\\), of 38 degrees\n\n\nUse the inside_ellipse function to create an elliptical mask which could be used to mask the galaxy image so only the galaxy is included.\nApply this mask to each of the (R, G, B) channels of the image im (recall this is a 3D np.array object). Call the masked image im_masked.\n\nAs above, you can use the plotting code below which uses the matplotlib function imshow() to plot the 3D im_masked object as a colour image (or to plot a 2D image for one colour channel)."
   },
   {
     "objectID": "10/exercises_part2_solutions.html#calculating-the-magnitude",
     "href": "10/exercises_part2_solutions.html#calculating-the-magnitude",
     "title": "Answers",
-    "section": "",
-    "text": "Now that we have masked out just the pixels related to the galaxy, one parameter we can derive is to calculate the galaxy brightness for a particular colour. Normally, this would not be done from an RGB image but we can use this to make an approximation.\nThe magnitude of an object is given by the equation:\n\\[ m_{AB} = -2.5\\log_{10}(f_v) + 8.90 \\]\nwhere: - \\(m_{AB}\\) is the magnitude (on the AB scale) - \\(f_v\\) is the spectral flux density (in units of Jansky, \\(Jy\\))\n\n\n\nWe can calculate an approximation of the spectral flux density, \\(f_{v}\\), by summing the pixel values from our image and by applying a scale factor of \\(2.8\\times10^{-7}\\).\nFrom your masked image of the galaxy, and using the details above, calculate an approximation of the magnitude of the Blue channel (the third channel) from this image.\nHow does this compare to the true value for “B (AB)”? - available here: http://simbad.u-strasbg.fr/simbad/sim-id?Ident=NGC+253&jsessionid=262A420D60A8A4D72D3384528AA0980A.main\nHint: - Additional numpy functions which will be useful: - sum() - https://numpy.org/doc/stable/reference/generated/numpy.sum.html - log10() - https://numpy.org/doc/stable/reference/generated/numpy.log10.html"
+    "section": "Calculating the magnitude",
+    "text": "Calculating the magnitude\nNow that we have masked out just the pixels related to the galaxy, one parameter we can derive is to calculate the galaxy brightness for a particular colour. Normally, this would not be done from an RGB image but we can use this to make an approximation.\nThe magnitude of an object is given by the equation:\n\\[ m_{AB} = -2.5\\log_{10}(f_v) + 8.90 \\]\nwhere: - \\(m_{AB}\\) is the magnitude (on the AB scale) - \\(f_v\\) is the spectral flux density (in units of Jansky, \\(Jy\\))\n\n\nExercise C\nWe can calculate an approximation of the spectral flux density, \\(f_{v}\\), by summing the pixel values from our image and by applying a scale factor of \\(2.8\\times10^{-7}\\).\nFrom your masked image of the galaxy, and using the details above, calculate an approximation of the magnitude of the Blue channel (the third channel) from this image.\nHow does this compare to the true value for “B (AB)”? - available here: http://simbad.u-strasbg.fr/simbad/sim-id?Ident=NGC+253&jsessionid=262A420D60A8A4D72D3384528AA0980A.main\nHint: - Additional numpy functions which will be useful: - sum() - https://numpy.org/doc/stable/reference/generated/numpy.sum.html - log10() - https://numpy.org/doc/stable/reference/generated/numpy.log10.html"
   },
   {
     "objectID": "10/hint1_mask.html",
@@ -2069,37 +2052,18 @@
     "text": "Example: Creating a 100 x 100 grid containing a square where the centre of that square is at (80, 40) and the width is 30.\nTo check whether an (x, y) position is within the square we want to define, we want to evaluate if these two conditions are both satisfied: \\[|x - x_0| = w/2\\] and \\[|y - y_0| = w/2\\]\nwhere - \\(x\\), \\(y\\) are the x, y positions within the grid - \\(x_0\\), \\(y_0\\) are the centre of the square - \\(w\\) - is both the full width and height of the square - \\(| |\\) means the magnitude of the difference\nThis code will show one way to create a mask which contains a square. This will take the most direct approach and evaluate every index in the 2D array one at a time.\n\n\n\n\n\n\nStart by creating an array of zeros for our overall grid:\n\n\n\n\n\n\nNext we can define the parameters we need for the square:\n\n\n\n\n\n\nSo, to check whether a given position is within our mask (the square we are defining), we need to find a way to use our equations above and write them in code.\nWe’ve created a grid of size of 100 x 100 so, as an example, let’s use the position (50, 50) for our grid:\n\n\n\n\n\n\nNow we can build this up to look at every element in the 2D array we have created and check whether this is inside the square (we will leave the value as 0) or outside the square (we will set the value to 1). To do this we can loop through every column and every row and check the result of our conditions:\n\n\n\n\n\n\nWe don’t need an else block here because the array we have defined already contains zeros. This means if our conditin doesn’t match we don’t need to update the values within the array.\nWe could check where our mask has been set to 1 using the np.where function. For a two-dimensional array like square_mask, this will return two arrays containing the positions of the match - one for the first dimension and one for the second dimension.\nEach pair of values (one in the first array and one the second) represents a 2D position in our array:\n\n\n\n\n\n\nWe can look at this mask using matplotlib and a plotting option called imshow (documentation; example from image gallery):\n\n\n\n\n\n\nIn this plot, the white represents the values in the mask (values of 1) and the black represents the values outside the mask (values of 0).\n\n\nExtended: Leveraging numpy functionality\nAn alternative and more efficient way to do this would be to leverage the properties of numpy arrays and the available numpy functions and indexing.\nWe can start in the same way and create our array of zeros of the right shape\n\n\n\n\n\n\nWe can represent the pixel position for our x and y dimensions using numbers for 0 to 99 (for x) and 0 to 99 (for y) since our shape is 100 x 100.\nWe can then create a pair of 2D grids, X and Y, to match to the shape of our mask using a function called np.meshgrid(). This stretches our x and y coordinate values to create our 2D numpy arrays.\n\n\n\n\n\n\nWe can find the positions where our conditions are met within our grid using the np.where() function. From here we can filter our mask using integer array indexing and change these values from 0 to 1 within our mask."
   },
   {
-    "objectID": "10/exercises_part1_solutions.html",
-    "href": "10/exercises_part1_solutions.html",
-    "title": "Answers",
-    "section": "",
-    "text": "Create a 100 x 100 square grid containing a circle. The centre of the circle should be at position x = 40, y = 50 and have a radius of 10. Call your output circular_mask.\nBreak this idea down into the different steps: - Start by creating an array - how could you create an array of the right shape? - How would you turn the equation above into code? - How would you evaluate one (x, y) position to start with? - How do you move on to evaluate every position? - …\nImportant note: For numpy remember that the axes are opposite to what you would expect for an x-y grid - they store data as row-major meaning you access the row as the first index (y) and the column as the second index (x). This means position arr[1, 0] would be at position (0, 1) in x, y co-ordinates rather than (1, 0) as you may expect.\nWhen completed, you can use the plotting code below to show your mask. This uses a matplotlib function called imshow (documentation; example from image gallery) which can plot your 2D data on a grid.\n\n\n\n\n\n\n\n\n\n\n\n\n\nExtended:\n\nConsider how you could create a mask for a rectangle rather than a circle (or a square)"
-  },
-  {
     "objectID": "10/exercises_part1_solutions.html#pair-programming-part-1",
     "href": "10/exercises_part1_solutions.html#pair-programming-part-1",
     "title": "Answers",
-    "section": "",
-    "text": "Create a 100 x 100 square grid containing a circle. The centre of the circle should be at position x = 40, y = 50 and have a radius of 10. Call your output circular_mask.\nBreak this idea down into the different steps: - Start by creating an array - how could you create an array of the right shape? - How would you turn the equation above into code? - How would you evaluate one (x, y) position to start with? - How do you move on to evaluate every position? - …\nImportant note: For numpy remember that the axes are opposite to what you would expect for an x-y grid - they store data as row-major meaning you access the row as the first index (y) and the column as the second index (x). This means position arr[1, 0] would be at position (0, 1) in x, y co-ordinates rather than (1, 0) as you may expect.\nWhen completed, you can use the plotting code below to show your mask. This uses a matplotlib function called imshow (documentation; example from image gallery) which can plot your 2D data on a grid.\n\n\n\n\n\n\n\n\n\n\n\n\n\nExtended:\n\nConsider how you could create a mask for a rectangle rather than a circle (or a square)"
-  },
-  {
-    "objectID": "10/exercises_part1.html",
-    "href": "10/exercises_part1.html",
-    "title": "Creating a mask containing a circle",
-    "section": "",
-    "text": "As part of this activity you have been split into pairs/threes and are being asked to create code together using a technique called pair programming.\nFor this exercise, one of you will be writing the code (the driver) and the others will be directing and advising on what should be written (the navigator(s)) with lots of discussion in between. Decide between yourselves who would like each role to start with. For the second exercise you will swap some of your roles but carry on working together in the same pairs/threes.",
-    "crumbs": [
-      "Home",
-      "10 Multidimensional Arrays",
-      "Creating a mask containing a circle"
-    ]
+    "section": "Pair programming: part 1",
+    "text": "Pair programming: part 1\n\nExercise A\nCreate a 100 x 100 square grid containing a circle. The centre of the circle should be at position x = 40, y = 50 and have a radius of 10. Call your output circular_mask.\nBreak this idea down into the different steps: - Start by creating an array - how could you create an array of the right shape? - How would you turn the equation above into code? - How would you evaluate one (x, y) position to start with? - How do you move on to evaluate every position? - …\nImportant note: For numpy remember that the axes are opposite to what you would expect for an x-y grid - they store data as row-major meaning you access the row as the first index (y) and the column as the second index (x). This means position arr[1, 0] would be at position (0, 1) in x, y co-ordinates rather than (1, 0) as you may expect.\nWhen completed, you can use the plotting code below to show your mask. This uses a matplotlib function called imshow (documentation; example from image gallery) which can plot your 2D data on a grid.\n\n\n\n\n\n\n\n\n\n\n\n\n\nExtended:\n\nConsider how you could create a mask for a rectangle rather than a circle (or a square)"
   },
   {
     "objectID": "10/exercises_part1.html#pair-programming-part-1",
     "href": "10/exercises_part1.html#pair-programming-part-1",
     "title": "Creating a mask containing a circle",
-    "section": "",
-    "text": "As part of this activity you have been split into pairs/threes and are being asked to create code together using a technique called pair programming.\nFor this exercise, one of you will be writing the code (the driver) and the others will be directing and advising on what should be written (the navigator(s)) with lots of discussion in between. Decide between yourselves who would like each role to start with. For the second exercise you will swap some of your roles but carry on working together in the same pairs/threes.",
+    "section": "Pair programming: part 1",
+    "text": "Pair programming: part 1\nAs part of this activity you have been split into pairs/threes and are being asked to create code together using a technique called pair programming.\nFor this exercise, one of you will be writing the code (the driver) and the others will be directing and advising on what should be written (the navigator(s)) with lots of discussion in between. Decide between yourselves who would like each role to start with. For the second exercise you will swap some of your roles but carry on working together in the same pairs/threes.",
     "crumbs": [
       "Home",
       "10 Multidimensional Arrays",
@@ -2673,23 +2637,11 @@
     ]
   },
   {
-    "objectID": "18/exercises_curve_fitting.html",
-    "href": "18/exercises_curve_fitting.html",
-    "title": "Exploring fits",
-    "section": "",
-    "text": "We start with simulated data similar to where our course started from.\nWe have a ball that is thrown up in the air, and we measure its height at different times.\nWe assume that we do not know the physics of the problem, and our first attempt is to explore a polynomial fit to the data.\n\n\n\n\n\n\nTask 1 Consider numpy polyfit and an arbitrary degree polynomial n to fit the data. How does the fit look for different values of n in the integer range 1 to 6 (included)? Use matplotlib to compare.\nNote It can be convenient to use numpy.polyval to calculate the predicted values from the fitted polynomial coefficients. Use the numpy documentation to find out how to use it.\n\n\n\n\n\n\nTask 2 Which model fitted best? To answer this question we can calculate a metric like the mean squared error (MSE) between the data and the fitted curve.\nThe mean squared error is calculated as follows:\n\\[MSE = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2\\]\nwhere \\(N\\) is the number of data points, \\(y_i\\) is the actual value of the data point, and \\(\\hat{y}_i\\) is the predicted value from the fitted curve.\nWhich value of n gives the best fit according to this metric?\n\n\n\n\n\n\nTask 3 The overall MSE simply tends to go down as we increase the degree of the polynomial, but this does not necessarily mean that the fit is better. In fact, a very high degree polynomial can lead to overfitting, where the curve fits the noise in the data rather than the underlying trend.\nA way to measure the quality of the fit is to split the data in two sets:\n\na first subset of data that we train to perform the fit (we call this training set)\na second subset of data that we use to evaluate the fit (we call this test set)\n\nThis splitting is easily done by selecting a random subset for the training and using the rest for the test. Take 80% of the data for training and 20% for testing.\nThen, perform the polynomial fit on the training set, and calculate the MSE on the test set. Which value of n gives the best fit according to this metric?\nNote. Use numpy’s pseudo random numbers to select a random subset of the data. To avoid repetitions, you can use a permutation of the indices, e.g:\nrng = np.random.default_rng(seed=42)\nn_samples = len(data[0])\n# use these scrambled indices to select the training and test sets\nindices = rng.permutation(n_samples)\n\n\n\n\n\n\nTask 4. Now, put your training and test splitting in one function that takes the data and the polynomial degree as input, and returns the MSE for the test set in output.\nFor every degree n in the integer range 1 to 6 (included), call this function and repeat the process a number of times that is at least the number of samples. Collect all the MSE values in a list, and calculate the average test MSE for every polynomial degree.\nWhich value of n gives the best fit according to this averaged test MSE?\n\n\n\n\n\n\nIf the exercise worked as intended (e.g. if you have taken enough permutations), you should see that the fit with the lowest average MSE is given by the second degree polynomial: we should have obtained that the most robust model is the one that actually corresponds to the true nature of the simulated model!\nIn a way, we have rediscovered the physics of the problem by using a data-driven approach, under the simple assumption that the underlying model is a polynomial.",
-    "crumbs": [
-      "Home",
-      "18 Fitting",
-      "Exploring fits"
-    ]
-  },
-  {
     "objectID": "18/exercises_curve_fitting.html#exercise-learning-gravity",
     "href": "18/exercises_curve_fitting.html#exercise-learning-gravity",
     "title": "Exploring fits",
-    "section": "",
-    "text": "We start with simulated data similar to where our course started from.\nWe have a ball that is thrown up in the air, and we measure its height at different times.\nWe assume that we do not know the physics of the problem, and our first attempt is to explore a polynomial fit to the data.\n\n\n\n\n\n\nTask 1 Consider numpy polyfit and an arbitrary degree polynomial n to fit the data. How does the fit look for different values of n in the integer range 1 to 6 (included)? Use matplotlib to compare.\nNote It can be convenient to use numpy.polyval to calculate the predicted values from the fitted polynomial coefficients. Use the numpy documentation to find out how to use it.\n\n\n\n\n\n\nTask 2 Which model fitted best? To answer this question we can calculate a metric like the mean squared error (MSE) between the data and the fitted curve.\nThe mean squared error is calculated as follows:\n\\[MSE = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2\\]\nwhere \\(N\\) is the number of data points, \\(y_i\\) is the actual value of the data point, and \\(\\hat{y}_i\\) is the predicted value from the fitted curve.\nWhich value of n gives the best fit according to this metric?\n\n\n\n\n\n\nTask 3 The overall MSE simply tends to go down as we increase the degree of the polynomial, but this does not necessarily mean that the fit is better. In fact, a very high degree polynomial can lead to overfitting, where the curve fits the noise in the data rather than the underlying trend.\nA way to measure the quality of the fit is to split the data in two sets:\n\na first subset of data that we train to perform the fit (we call this training set)\na second subset of data that we use to evaluate the fit (we call this test set)\n\nThis splitting is easily done by selecting a random subset for the training and using the rest for the test. Take 80% of the data for training and 20% for testing.\nThen, perform the polynomial fit on the training set, and calculate the MSE on the test set. Which value of n gives the best fit according to this metric?\nNote. Use numpy’s pseudo random numbers to select a random subset of the data. To avoid repetitions, you can use a permutation of the indices, e.g:\nrng = np.random.default_rng(seed=42)\nn_samples = len(data[0])\n# use these scrambled indices to select the training and test sets\nindices = rng.permutation(n_samples)\n\n\n\n\n\n\nTask 4. Now, put your training and test splitting in one function that takes the data and the polynomial degree as input, and returns the MSE for the test set in output.\nFor every degree n in the integer range 1 to 6 (included), call this function and repeat the process a number of times that is at least the number of samples. Collect all the MSE values in a list, and calculate the average test MSE for every polynomial degree.\nWhich value of n gives the best fit according to this averaged test MSE?\n\n\n\n\n\n\nIf the exercise worked as intended (e.g. if you have taken enough permutations), you should see that the fit with the lowest average MSE is given by the second degree polynomial: we should have obtained that the most robust model is the one that actually corresponds to the true nature of the simulated model!\nIn a way, we have rediscovered the physics of the problem by using a data-driven approach, under the simple assumption that the underlying model is a polynomial.",
+    "section": "Exercise: learning gravity",
+    "text": "Exercise: learning gravity\nWe start with simulated data similar to where our course started from.\nWe have a ball that is thrown up in the air, and we measure its height at different times.\nWe assume that we do not know the physics of the problem, and our first attempt is to explore a polynomial fit to the data.\n\n\n\n\n\n\nTask 1 Consider numpy polyfit and an arbitrary degree polynomial n to fit the data. How does the fit look for different values of n in the integer range 1 to 6 (included)? Use matplotlib to compare.\nNote It can be convenient to use numpy.polyval to calculate the predicted values from the fitted polynomial coefficients. Use the numpy documentation to find out how to use it.\n\n\n\n\n\n\nTask 2 Which model fitted best? To answer this question we can calculate a metric like the mean squared error (MSE) between the data and the fitted curve.\nThe mean squared error is calculated as follows:\n\\[MSE = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2\\]\nwhere \\(N\\) is the number of data points, \\(y_i\\) is the actual value of the data point, and \\(\\hat{y}_i\\) is the predicted value from the fitted curve.\nWhich value of n gives the best fit according to this metric?\n\n\n\n\n\n\nTask 3 The overall MSE simply tends to go down as we increase the degree of the polynomial, but this does not necessarily mean that the fit is better. In fact, a very high degree polynomial can lead to overfitting, where the curve fits the noise in the data rather than the underlying trend.\nA way to measure the quality of the fit is to split the data in two sets:\n\na first subset of data that we train to perform the fit (we call this training set)\na second subset of data that we use to evaluate the fit (we call this test set)\n\nThis splitting is easily done by selecting a random subset for the training and using the rest for the test. Take 80% of the data for training and 20% for testing.\nThen, perform the polynomial fit on the training set, and calculate the MSE on the test set. Which value of n gives the best fit according to this metric?\nNote. Use numpy’s pseudo random numbers to select a random subset of the data. To avoid repetitions, you can use a permutation of the indices, e.g:\nrng = np.random.default_rng(seed=42)\nn_samples = len(data[0])\n# use these scrambled indices to select the training and test sets\nindices = rng.permutation(n_samples)\n\n\n\n\n\n\nTask 4. Now, put your training and test splitting in one function that takes the data and the polynomial degree as input, and returns the MSE for the test set in output.\nFor every degree n in the integer range 1 to 6 (included), call this function and repeat the process a number of times that is at least the number of samples. Collect all the MSE values in a list, and calculate the average test MSE for every polynomial degree.\nWhich value of n gives the best fit according to this averaged test MSE?\n\n\n\n\n\n\nIf the exercise worked as intended (e.g. if you have taken enough permutations), you should see that the fit with the lowest average MSE is given by the second degree polynomial: we should have obtained that the most robust model is the one that actually corresponds to the true nature of the simulated model!\nIn a way, we have rediscovered the physics of the problem by using a data-driven approach, under the simple assumption that the underlying model is a polynomial.",
     "crumbs": [
       "Home",
       "18 Fitting",
@@ -3258,6 +3210,13 @@
     "text": "Advanced: Lambda Functions and Functional Programming\nQuestion 1: An answer to this question is given below:\n\n\n\n\n\n\n\nDemonstrator Notes: It might be useful to break this question down into the following steps: 1. Write a (normal) function which checks if a string has between three and eight characters. If it does, the function should return True, otherwise it should return False. 1. Try to condense this function to only take up a few lines. 1. Convert this function to a lambda function. 1. Insert this lambda function into a filter expression.\nNote it is easy to forget that the end result must be converted back to a list - it is very likely that at least some students will forget to do this and be confused by the object returned by the filter function.\n\nQuestion 2: Example code for this question is given below:\n\n\n\n\n\n\n\nDemonstrator Notes: As with Question 1, it might be useful to break this question down into the following steps: 1. Write a (normal) function which returns the value of \"name\" from a dictionary. 1. Convert this function to a lambda function. 1. Insert this lambda function into a map expression.\nAgain, it is easy to forget that the end result must be converted back to a list - it is very likely that at least some students will forget to do this and be confused by the object returned by the map function.\n\nQuestion 3: An example answer is provided below.\n\n\n\n\n\n\n\nDemonstrator Notes: The aim of this question is to give students practice writing higher-order functions and treating functions themselves as objects. Student’s will likely need reminding that they can write ^ for exclusive or, as they have only briefly seen this operation in the week 1 beginner notebook. It is perfectly fine, and also a good exercise, to have them instead write out f(x) ^ g(x) as (f(x) and not g(x)) or (g(x) and not f(x)) (it may also help to draw a Venn diagram for students who want to adopt this approach).\n\nQuestion 4: The reduce expression here is performing function composition and the new function is being evaluated with 5 as input. In other words, if the expression is given a list of function \\([f_1,...,f_n]\\) then the output will be \\((f_1 \\circ f_2 \\circ ... \\circ f_n)(5)=f_1(f_2(...f_n(5)...))\\).\n\nDemonstrator Notes: For less mathematical students, avoid the phrase “composition”. Instead, explain the idea in plain English. For example: “First, take the last function in the list and run it with the input 5. Then take the result you get and plug it into the second-to-last function. Keep going like this, working backwards through the list.”\n\nQuestion 5: This function computes the maximum value in a list. Behind the scenes, it is doing the following:\n\nIt first takes the first two elements, 3 and 1, and applies the lambda function which returns the maximum of the two.\nNext, it takes the result of the first step, in this case 3, and the next element in the list 4. Again it applies the lambda function which returns the maximum of the two.\nIt then repeats this process, each time comparing the current result with the next element of the list, and choosing the maximum of the two, until there are no elements left.\nThe final value produced is the largest value in the list.\n\nAnother way of thinking about it is as doing the following:\n\n\n\n\n\n\n\nDemonstrator Notes: Although it might not seem like it on first viewing, this example is designed to be extremely similar to the example given in the reduce section of the notebook. If students are struggling with this, please direct them to this section first."
   },
   {
+    "objectID": "04/week_04_slides.html#week-4-functions",
+    "href": "04/week_04_slides.html#week-4-functions",
+    "title": "Introduction to Coding and Data Analysis for Scientists",
+    "section": "Week 4: Functions",
+    "text": "Week 4: Functions"
+  },
+  {
     "objectID": "04/week_04_slides.html#todays-lecture",
     "href": "04/week_04_slides.html#todays-lecture",
     "title": "Introduction to Coding and Data Analysis for Scientists",
@@ -3538,6 +3497,13 @@
     "title": "Loops - Solutions",
     "section": "Advanced: Comprehensions",
     "text": "Advanced: Comprehensions\nQuestion 1: The solution is below:\n\n\n\n\n\n\n\nDemonstrator Notes: This question is reasonably straightforward and designed to give students practice with the syntax of comprehensions. If, even with help, a student is really struggling with this, suggest that they drop a difficulty level and look at the intermediate material.\n\nQuestion 2: The answer to this question is as follows:\n\n\n\n\n\n\n\nDemonstrator Notes: The “trick” to this question is to convert the integer to a string and loop over the characters of the string. A student who doesn’t spot this immediately is unlikely to realise this is how to solve the problem later. So, for this question, it is fine to give them a guided solution rather than trying to give prompts.\n\nQuestion 3: Below is list comprehension for this question.\n\n\n\n\n\n\n\nDemonstrator Notes: This question is challenging and it is expected that many students will struggle with the inner list comprehension. If a student is struggling, focus on a single value of n and talk them through how you might check that n is pluriperfect.\n\nQuestion 4: The solution is given below:\n\n\n\n\n\n\n\nDemonstrator Notes: The main objective of this question is for students to recognise that the set comprehension is the most appropriate choice when you need to list unique values. If they are using some other form of comprehension, please prompt them to reconsider this decision.\n\nQuestion 5: The correct answer to this question is to use a generator comprehension, so that the values inside the comprehension are computed lazily (only when needed). If we use a list comprehension for this task, we will end up trying to compute 10000000000 values instantly and crash the memory.\n\nDemonstrator Notes: The actual code for this answer would be very slow, as it is performing a very large computation. This is why the students have been told not to implement any code. However, the equivalent computation, when performed with a list comprehension, would consume too much memory and could crash the notebook entirely, so the generator comprehension is still preferable. If the students ask, tell them that we will cover more efficient tools for this task later in the course when we look at numpy."
+  },
+  {
+    "objectID": "03/week_03_slides.html#week-3-loops",
+    "href": "03/week_03_slides.html#week-3-loops",
+    "title": "Introduction to Coding and Data Analysis for Scientists",
+    "section": "Week 3: Loops",
+    "text": "Week 3: Loops"
   },
   {
     "objectID": "03/week_03_slides.html#todays-lecture",
@@ -3849,18 +3815,6 @@
     ]
   },
   {
-    "objectID": "04/week_04_functions_intermediate.html",
-    "href": "04/week_04_functions_intermediate.html",
-    "title": "Intermediate: Flexible Inputs and Outputs",
-    "section": "",
-    "text": "Welcome Page\nBeginner: Defining Functions\nIntermediate: Flexible Inputs and Outputs\n\nParameters and Arguments\nArbitrary Positional and Keyword Arguments\nPositional-Only and Keyword-Only Arguments\nMultiple Returns\nRecursion\nExercises\n\nAdvanced: Lambda Functions and Functional Programming\nSlides (Powerpoint)",
-    "crumbs": [
-      "Home",
-      "04 Functions",
-      "Intermediate: Flexible Inputs and Outputs"
-    ]
-  },
-  {
     "objectID": "04/week_04_functions_intermediate.html#parameters-and-arguments",
     "href": "04/week_04_functions_intermediate.html#parameters-and-arguments",
     "title": "Intermediate: Flexible Inputs and Outputs",
@@ -3930,18 +3884,6 @@
       "Home",
       "04 Functions",
       "Intermediate: Flexible Inputs and Outputs"
-    ]
-  },
-  {
-    "objectID": "04/week_04_functions_beginner.html",
-    "href": "04/week_04_functions_beginner.html",
-    "title": "Beginner: Defining Functions",
-    "section": "",
-    "text": "Welcome Page\nBeginner: Defining Functions\n\nWhat is a Function?\nAnatomy of a Function\nInputs and Outputs\nVariable Scope\nExercises\n\nIntermediate: Flexible Inputs and Outputs\nAdvanced: Lambda Functions and Functional Programming\nSlides (Powerpoint)",
-    "crumbs": [
-      "Home",
-      "04 Functions",
-      "Beginner: Defining Functions"
     ]
   },
   {
@@ -4151,6 +4093,13 @@
     ]
   },
   {
+    "objectID": "05/week_05_slides.html#week-5-consolidation",
+    "href": "05/week_05_slides.html#week-5-consolidation",
+    "title": "Introduction to Coding and Data Analysis for Scientists",
+    "section": "Week 5: Consolidation",
+    "text": "Week 5: Consolidation"
+  },
+  {
     "objectID": "05/week_05_slides.html#todays-lecture",
     "href": "05/week_05_slides.html#todays-lecture",
     "title": "Introduction to Coding and Data Analysis for Scientists",
@@ -4328,6 +4277,13 @@
     "title": "Week 2: Solutions",
     "section": "Advanced: Conditional Expressions and Lazy Evaluation",
     "text": "Advanced: Conditional Expressions and Lazy Evaluation\nQuestion 1: An answer to this question is given below:\n\n\n\n\n\n\n\nDemonstrator Notes: The logic in this question is very similar to the absolute value example in the Conditional Expressions section. If students are unsure what to do here, begin by referring them back to this example.\n\nQuestion 2: The answers to this question, alongside commented code are given below:\n\n\n\n\n\n\n\nDemonstrator Notes: Explanations of the behaviour are given below:\n\nThe first statement gives a division by zero error because the left-hand side is True, so Python must also evaluate the right-hand side to determine the result of the and.\nThe second statement does not throw an error: since the left-hand side is False, Python stops there and assigns False directly to my_variable without checking the right-hand side.\nThe third statement avoids the error for the same reason as the second. Wrapping the code in str() means my_variable is assigned the string value \"False\" instead of the boolean value False.\nThe fourth case again causes a division by zero error. This is because str(False) is the string \"False\", which is a truthy value in Python (the only Falsy string is the empty string \"\"). Since it is not False, Python must evaluate the second argument 1/0, which triggers the error.\n\n\nQuestion 3: When Python evaluates an and expression, it checks the left-hand side first.\n\nIf my_boolean is True, the right-hand side (print(...)) must also be evaluated, so the message is printed.\nIf my_boolean is False, Python stops immediately, as it knows the and must be False, and the right-hand side is never run - so nothing is printed.\n\n\nDemonstrator Notes: If students are struggling with this question, first refer them to the text in the Lazy Evaluation section. This section offers a similar explanation to the above text.\n\nQuestion 4: An answer to this question is given below:\n\n\n\n\n\n\n\nDemonstrator Notes: This question may be challenging for students who are still new to Boolean logic. Encourage them to first rewrite the statements in plain English before attempting to code, drawing clear links between the and, or, and not operators and their plain-English meanings.\n\nQuestion 5: The rule for evaluating x or y is:\n\nIf x is Truthy, return x.\nIf x is Falsy, return y.\n\nThis is the mirror image of how and works. Some example code is given by:\n\n\n\n\n\n\n\nDemonstrator Notes: The reasoning behind the answer is as follows. Suppose x and y are Boolean values and we want to evaluate x or y. We would do the following\n\nFirst check x. If x is True, then the whole or expression is True and there is no need to check y. In this case, we return x.\nIf x is False, then we must check y. If y is True, the whole expression is True; otherwise, it is False. In either case, the result is the truth value of y, so we return y.\n\nGeneralising from Booleans, we replace True with Truthy and False with Falsy, giving the final rule:\n\nIf x is Truthy, return x.\n\nIf x is Falsy, return y."
+  },
+  {
+    "objectID": "02/week_02_slides.html#week-2-booleans-and-conditionals",
+    "href": "02/week_02_slides.html#week-2-booleans-and-conditionals",
+    "title": "Introduction to Coding and Data Analysis for Scientists",
+    "section": "Week 2: Booleans and Conditionals",
+    "text": "Week 2: Booleans and Conditionals"
   },
   {
     "objectID": "02/week_02_slides.html#todays-lecture",
@@ -4603,18 +4559,11 @@
     ]
   },
   {
-    "objectID": "18/exercises_curve_fitting-solutions.html",
-    "href": "18/exercises_curve_fitting-solutions.html",
-    "title": "Exploring fits",
-    "section": "",
-    "text": "We start with simulated data similar to where our course started from.\nWe have a ball that is thrown up in the air, and we measure its height at different times.\nWe assume that we do not know the physics of the problem, and our first attempt is to explore a polynomial fit to the data.\n\n\n\n\n\n\nTask 1 Consider numpy polyfit and an arbitrary degree polynomial n to fit the data. How does the fit look for different values of n in the integer range 1 to 6 (included)? Use matplotlib to compare.\nNote It can be convenient to use numpy.polyval to calculate the predicted values from the fitted polynomial coefficients. Use the numpy documentation to find out how to use it.\n\n\n\n\n\n\nTask 2 Which model fitted best? To answer this question we can calculate a metric like the mean squared error (MSE) between the data and the fitted curve.\nThe mean squared error is calculated as follows:\n\\[MSE = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2\\]\nwhere \\(N\\) is the number of data points, \\(y_i\\) is the actual value of the data point, and \\(\\hat{y}_i\\) is the predicted value from the fitted curve.\nWhich value of n gives the best fit according to this metric?\n\n\n\n\n\n\nTask 3 The overall MSE simply tends to go down as we increase the degree of the polynomial, but this does not necessarily mean that the fit is better. In fact, a very high degree polynomial can lead to overfitting, where the curve fits the noise in the data rather than the underlying trend.\nA way to measure the quality of the fit is to split the data in two sets:\n\na first subset of data that we train to perform the fit (we call this training set)\na second subset of data that we use to evaluate the fit (we call this test set)\n\nThis splitting is easily done by selecting a random subset for the training and using the rest for the test. Take 80% of the data for training and 20% for testing.\nThen, perform the polynomial fit on the training set, and calculate the MSE on the test set. Which value of n gives the best fit according to this metric?\nNote. Use numpy’s pseudo random numbers to select a random subset of the data. To avoid repetitions, you can use a permutation of the indices, e.g:\nrng = np.random.default_rng(seed=42)\nn_samples = len(data[0])\n# use these scrambled indices to select the training and test sets\nindices = rng.permutation(n_samples)\n\n\n\n\n\n\nTask 4. Now, put your training and test splitting in one function that takes the data and the polynomial degree as input, and returns the MSE for the test set in output.\nFor every degree n in the integer range 1 to 6 (included), call this function and repeat the process a number of times that is at least the number of samples. Collect all the MSE values in a list, and calculate the average test MSE for every polynomial degree.\nWhich value of n gives the best fit according to this averaged test MSE?\n\n\n\n\n\n\nIf the exercise worked as intended (e.g. if you have taken enough permutations), you should see that the fit with the lowest average MSE is given by the second degree polynomial: we should have obtained that the most robust model is the one that actually corresponds to the true nature of the simulated model!\nIn a way, we have rediscovered the physics of the problem by using a data-driven approach, under the simple assumption that the underlying model is a polynomial."
-  },
-  {
     "objectID": "18/exercises_curve_fitting-solutions.html#exercise-learning-gravity",
     "href": "18/exercises_curve_fitting-solutions.html#exercise-learning-gravity",
     "title": "Exploring fits",
-    "section": "",
-    "text": "We start with simulated data similar to where our course started from.\nWe have a ball that is thrown up in the air, and we measure its height at different times.\nWe assume that we do not know the physics of the problem, and our first attempt is to explore a polynomial fit to the data.\n\n\n\n\n\n\nTask 1 Consider numpy polyfit and an arbitrary degree polynomial n to fit the data. How does the fit look for different values of n in the integer range 1 to 6 (included)? Use matplotlib to compare.\nNote It can be convenient to use numpy.polyval to calculate the predicted values from the fitted polynomial coefficients. Use the numpy documentation to find out how to use it.\n\n\n\n\n\n\nTask 2 Which model fitted best? To answer this question we can calculate a metric like the mean squared error (MSE) between the data and the fitted curve.\nThe mean squared error is calculated as follows:\n\\[MSE = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2\\]\nwhere \\(N\\) is the number of data points, \\(y_i\\) is the actual value of the data point, and \\(\\hat{y}_i\\) is the predicted value from the fitted curve.\nWhich value of n gives the best fit according to this metric?\n\n\n\n\n\n\nTask 3 The overall MSE simply tends to go down as we increase the degree of the polynomial, but this does not necessarily mean that the fit is better. In fact, a very high degree polynomial can lead to overfitting, where the curve fits the noise in the data rather than the underlying trend.\nA way to measure the quality of the fit is to split the data in two sets:\n\na first subset of data that we train to perform the fit (we call this training set)\na second subset of data that we use to evaluate the fit (we call this test set)\n\nThis splitting is easily done by selecting a random subset for the training and using the rest for the test. Take 80% of the data for training and 20% for testing.\nThen, perform the polynomial fit on the training set, and calculate the MSE on the test set. Which value of n gives the best fit according to this metric?\nNote. Use numpy’s pseudo random numbers to select a random subset of the data. To avoid repetitions, you can use a permutation of the indices, e.g:\nrng = np.random.default_rng(seed=42)\nn_samples = len(data[0])\n# use these scrambled indices to select the training and test sets\nindices = rng.permutation(n_samples)\n\n\n\n\n\n\nTask 4. Now, put your training and test splitting in one function that takes the data and the polynomial degree as input, and returns the MSE for the test set in output.\nFor every degree n in the integer range 1 to 6 (included), call this function and repeat the process a number of times that is at least the number of samples. Collect all the MSE values in a list, and calculate the average test MSE for every polynomial degree.\nWhich value of n gives the best fit according to this averaged test MSE?\n\n\n\n\n\n\nIf the exercise worked as intended (e.g. if you have taken enough permutations), you should see that the fit with the lowest average MSE is given by the second degree polynomial: we should have obtained that the most robust model is the one that actually corresponds to the true nature of the simulated model!\nIn a way, we have rediscovered the physics of the problem by using a data-driven approach, under the simple assumption that the underlying model is a polynomial."
+    "section": "Exercise: learning gravity",
+    "text": "Exercise: learning gravity\nWe start with simulated data similar to where our course started from.\nWe have a ball that is thrown up in the air, and we measure its height at different times.\nWe assume that we do not know the physics of the problem, and our first attempt is to explore a polynomial fit to the data.\n\n\n\n\n\n\nTask 1 Consider numpy polyfit and an arbitrary degree polynomial n to fit the data. How does the fit look for different values of n in the integer range 1 to 6 (included)? Use matplotlib to compare.\nNote It can be convenient to use numpy.polyval to calculate the predicted values from the fitted polynomial coefficients. Use the numpy documentation to find out how to use it.\n\n\n\n\n\n\nTask 2 Which model fitted best? To answer this question we can calculate a metric like the mean squared error (MSE) between the data and the fitted curve.\nThe mean squared error is calculated as follows:\n\\[MSE = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2\\]\nwhere \\(N\\) is the number of data points, \\(y_i\\) is the actual value of the data point, and \\(\\hat{y}_i\\) is the predicted value from the fitted curve.\nWhich value of n gives the best fit according to this metric?\n\n\n\n\n\n\nTask 3 The overall MSE simply tends to go down as we increase the degree of the polynomial, but this does not necessarily mean that the fit is better. In fact, a very high degree polynomial can lead to overfitting, where the curve fits the noise in the data rather than the underlying trend.\nA way to measure the quality of the fit is to split the data in two sets:\n\na first subset of data that we train to perform the fit (we call this training set)\na second subset of data that we use to evaluate the fit (we call this test set)\n\nThis splitting is easily done by selecting a random subset for the training and using the rest for the test. Take 80% of the data for training and 20% for testing.\nThen, perform the polynomial fit on the training set, and calculate the MSE on the test set. Which value of n gives the best fit according to this metric?\nNote. Use numpy’s pseudo random numbers to select a random subset of the data. To avoid repetitions, you can use a permutation of the indices, e.g:\nrng = np.random.default_rng(seed=42)\nn_samples = len(data[0])\n# use these scrambled indices to select the training and test sets\nindices = rng.permutation(n_samples)\n\n\n\n\n\n\nTask 4. Now, put your training and test splitting in one function that takes the data and the polynomial degree as input, and returns the MSE for the test set in output.\nFor every degree n in the integer range 1 to 6 (included), call this function and repeat the process a number of times that is at least the number of samples. Collect all the MSE values in a list, and calculate the average test MSE for every polynomial degree.\nWhich value of n gives the best fit according to this averaged test MSE?\n\n\n\n\n\n\nIf the exercise worked as intended (e.g. if you have taken enough permutations), you should see that the fit with the lowest average MSE is given by the second degree polynomial: we should have obtained that the most robust model is the one that actually corresponds to the true nature of the simulated model!\nIn a way, we have rediscovered the physics of the problem by using a data-driven approach, under the simple assumption that the underlying model is a polynomial."
   },
   {
     "objectID": "18/exercises_curve_fitting-solutions.html#extended-exercise-not-just-polynomials",
@@ -4645,18 +4594,11 @@
     "text": "Code"
   },
   {
-    "objectID": "11/slides_beyond_and_riddles.html",
-    "href": "11/slides_beyond_and_riddles.html",
-    "title": "Beyond the Notebook and some riddles",
-    "section": "",
-    "text": "Explore alternative ways to interact with Python code beyond Jupyter Notebooks\nDiscover some basic file management tools\nConsolidate your Python understanding with a few riddles"
-  },
-  {
     "objectID": "11/slides_beyond_and_riddles.html#today",
     "href": "11/slides_beyond_and_riddles.html#today",
     "title": "Beyond the Notebook and some riddles",
-    "section": "",
-    "text": "Explore alternative ways to interact with Python code beyond Jupyter Notebooks\nDiscover some basic file management tools\nConsolidate your Python understanding with a few riddles"
+    "section": "Today",
+    "text": "Today\n\nExplore alternative ways to interact with Python code beyond Jupyter Notebooks\nDiscover some basic file management tools\nConsolidate your Python understanding with a few riddles"
   },
   {
     "objectID": "11/slides_beyond_and_riddles.html#aims",
@@ -4871,18 +4813,11 @@
     ]
   },
   {
-    "objectID": "16/slides_pandas_vs_numpy.html",
-    "href": "16/slides_pandas_vs_numpy.html",
-    "title": "Pandas vs NumPy",
-    "section": "",
-    "text": "NumPy provides efficient numerical computing through n-dimensional arrays (ndarrays), while Pandas builds on top of NumPy to offer high-level data structures like DataFrames for tabular data analysis. Both libraries are essential for data analysis but serve different purposes."
-  },
-  {
     "objectID": "16/slides_pandas_vs_numpy.html#pandas-and-numpy-overview",
     "href": "16/slides_pandas_vs_numpy.html#pandas-and-numpy-overview",
     "title": "Pandas vs NumPy",
-    "section": "",
-    "text": "NumPy provides efficient numerical computing through n-dimensional arrays (ndarrays), while Pandas builds on top of NumPy to offer high-level data structures like DataFrames for tabular data analysis. Both libraries are essential for data analysis but serve different purposes."
+    "section": "Pandas and NumPy Overview",
+    "text": "Pandas and NumPy Overview\nNumPy provides efficient numerical computing through n-dimensional arrays (ndarrays), while Pandas builds on top of NumPy to offer high-level data structures like DataFrames for tabular data analysis. Both libraries are essential for data analysis but serve different purposes."
   },
   {
     "objectID": "16/slides_pandas_vs_numpy.html#reading-and-loading-data",
@@ -5085,23 +5020,11 @@
     "text": "Apply mask to the image\nNow we have created rect_mask, we need to apply this to my image. We can do this by multiplying im by rect_mask and this will combine element-wise. This means that each pixel in the image will be multiplied by the corresponding value within the mask. Multipying by 0 will result in the output pixel also being 0 but multiplying by 1 will retain the original value in that pixel.\nFor creating the im_masked output there a few ways you could do this - the upshot is that you want to create an array of the right shape: - Create an empty array of the right shape - Create a new variable called im_masked which is a copy of the im using the copy() function (method)\nBecause im is a three dimensional array (height x weight x colour channel), one way to apply the mask is to do this for each of the three colours (R, G, B channels) separately."
   },
   {
-    "objectID": "10/exercises_part2.html",
-    "href": "10/exercises_part2.html",
-    "title": "Using a mask",
-    "section": "",
-    "text": "For the second part of this activity you will remain in the same pairs/threes as the first part and you should continue writing code in the same way using pair programming. However, you should swap your roles, so one of the people directing (the navigator) should now be writing the code (the driver) and vice versa.",
-    "crumbs": [
-      "Home",
-      "10 Multidimensional Arrays",
-      "Using a mask"
-    ]
-  },
-  {
     "objectID": "10/exercises_part2.html#pair-programming-part-2",
     "href": "10/exercises_part2.html#pair-programming-part-2",
     "title": "Using a mask",
-    "section": "",
-    "text": "For the second part of this activity you will remain in the same pairs/threes as the first part and you should continue writing code in the same way using pair programming. However, you should swap your roles, so one of the people directing (the navigator) should now be writing the code (the driver) and vice versa.",
+    "section": "Pair programming: part 2",
+    "text": "Pair programming: part 2\nFor the second part of this activity you will remain in the same pairs/threes as the first part and you should continue writing code in the same way using pair programming. However, you should swap your roles, so one of the people directing (the navigator) should now be writing the code (the driver) and vice versa.",
     "crumbs": [
       "Home",
       "10 Multidimensional Arrays",
@@ -5205,18 +5128,11 @@
     ]
   },
   {
-    "objectID": "10/slides_multidarray.html",
-    "href": "10/slides_multidarray.html",
-    "title": "Multi-dimensional Arrays",
-    "section": "",
-    "text": "numpy arrays can be multi-dimensional, not just 1D lists.\n\n1D array: a sequence of numbers\n2D array: a grid (rows and columns)\n3D array: a cuboid\nAnd so on…\n\nThe key property is shape - the size of each dimension."
-  },
-  {
     "objectID": "10/slides_multidarray.html#what-are-multi-dimensional-arrays",
     "href": "10/slides_multidarray.html#what-are-multi-dimensional-arrays",
     "title": "Multi-dimensional Arrays",
-    "section": "",
-    "text": "numpy arrays can be multi-dimensional, not just 1D lists.\n\n1D array: a sequence of numbers\n2D array: a grid (rows and columns)\n3D array: a cuboid\nAnd so on…\n\nThe key property is shape - the size of each dimension."
+    "section": "What are Multi-dimensional Arrays?",
+    "text": "What are Multi-dimensional Arrays?\nnumpy arrays can be multi-dimensional, not just 1D lists.\n\n1D array: a sequence of numbers\n2D array: a grid (rows and columns)\n3D array: a cuboid\nAnd so on…\n\nThe key property is shape - the size of each dimension."
   },
   {
     "objectID": "10/slides_multidarray.html#creating-a-2d-array",
@@ -6106,18 +6022,11 @@
     "text": "Challenge 3: Temperature Analysis\nTask: Given a NumPy array of daily temperatures for 30 days:\ntemperatures = np.array([23.5, 24.0, 21.2, 25.6, 22.8, 23.9, 26.1, 27.3, 21.7, 22.5,\n                         24.6, 25.8, 20.9, 22.3, 24.7, 26.0, 27.5, 21.0, 22.9, 24.8,\n                         25.9, 27.6, 20.8, 22.7, 24.5, 26.2, 27.7, 20.5, 22.6, 24.9])\nPerform the following tasks:\n\nFind the top 3 hottest days and their temperatures.\nCalculate the day-to-day percentage change in temperature."
   },
   {
-    "objectID": "07/07_intro_numpy_slides.html",
-    "href": "07/07_intro_numpy_slides.html",
-    "title": "The numpy module",
-    "section": "",
-    "text": "By the end of this lecture, you will be able to:\n\nExplain what the NumPy module is and why it is used\nCreate and manipulate NumPy arrays\nPerform element-wise operations and mathematical functions on arrays\nCompare NumPy arrays with Python lists in terms of performance and functionality\nUse basic aggregation and array manipulation functions in NumPy"
-  },
-  {
     "objectID": "07/07_intro_numpy_slides.html#aims",
     "href": "07/07_intro_numpy_slides.html#aims",
     "title": "The numpy module",
-    "section": "",
-    "text": "By the end of this lecture, you will be able to:\n\nExplain what the NumPy module is and why it is used\nCreate and manipulate NumPy arrays\nPerform element-wise operations and mathematical functions on arrays\nCompare NumPy arrays with Python lists in terms of performance and functionality\nUse basic aggregation and array manipulation functions in NumPy"
+    "section": "Aims",
+    "text": "Aims\nBy the end of this lecture, you will be able to:\n\nExplain what the NumPy module is and why it is used\nCreate and manipulate NumPy arrays\nPerform element-wise operations and mathematical functions on arrays\nCompare NumPy arrays with Python lists in terms of performance and functionality\nUse basic aggregation and array manipulation functions in NumPy"
   },
   {
     "objectID": "07/07_intro_numpy_slides.html#what-is-numpy",
@@ -6352,18 +6261,6 @@
     ]
   },
   {
-    "objectID": "08/exercises_lecture_working_with_numpy.html",
-    "href": "08/exercises_lecture_working_with_numpy.html",
-    "title": "Working with numpy: Exercises",
-    "section": "",
-    "text": "Create a 1D NumPy array arr of integers from 10 to 19. Access the element at index 3.",
-    "crumbs": [
-      "Home",
-      "08 Working with NumPy",
-      "Working with `numpy`: Exercises"
-    ]
-  },
-  {
     "objectID": "08/exercises_lecture_working_with_numpy.html#exercise-9-problem-solving-with-numpy",
     "href": "08/exercises_lecture_working_with_numpy.html#exercise-9-problem-solving-with-numpy",
     "title": "Working with numpy: Exercises",
@@ -6528,18 +6425,11 @@
     "text": "Advanced: Copying and References\n\nBroad Notes for Demonstrators: If you see a student attempting the intermediate or advanced questions who does not seem at the level of the material, please do encourage them to first try the earlier notebooks.\n\nQuestion 1: The expected output is [1,2,3,4]. This is because list_a and list_b reference the same location in memory.\n\n\n\n\n\n\n\nDemonstrator Notes: The aim of this question is to get students to recognise that lists are mutable. As a list is mutable, both list_a and list_b refer to the same underlying object in memory. When we do list_b = list_a, we are not creating a copy of the list, but simply creating a new reference to the same list object. Therefore, when we perform list_a.append(4), the change is reflected in both list_a and list_b. Encourage students to think about how they could gain the desired behaviour using the .copy() function (e.g. list_b = list_a.copy()).\n\nQuestion 2: Code A will print [1,2,3] whilst Code B will print [4,5,6]. This is because, when we replace a with [4,5,6] we change the reference to point to a new location in memory, breaking the connection between a and b. However, when we change the elements in a individually, both a and b remain pointing to the same location in memory. Thus, when we print b, we get [4,5,6].\n\n\n\n\n\n\n\nDemonstrator Notes: See notes for Question 1.\n\nQuestion 3: The variable names xyz and xyzsquared are pointing to the same array. When we squared xyzsquared we also squared xyz. We could have avoided this by making xyzsquared a seperate copy of xyz using the list constructor like so:\n\n\n\n\n\n\n\nDemonstrator Notes: This question is designed to give students practice debugging code. Try to guide them to the solution where possible, rather than providing the full solution straight away.\n\nQuestion 4: When you do backup = list(grid), Python only makes a new outer list. The smaller lists inside ([1, 2], [3, 4], [5, 6]) are still the exact same objects that grid is using. Because of that, if you change one of the inner lists, the same change shows up backup.\n\nDemonstrator Notes: The aim of this question is to understand why the unexpected behaviour occured. If students ask how to fix this, that’s a natural question, but at this stage they don’t yet have the tools to do so. For now, keep the focus on helping them understand why the behaviour occurs, instead of talking about fixes at this stage.\n\nQuestion 5: The reasoning for this question is similar to that of Question 4, but noting that the three inner lists are all pointing to the same place in memory.\n\nDemonstrator Notes: See the notes for Question 4."
   },
   {
-    "objectID": "15/slides_pandas_plotting.html",
-    "href": "15/slides_pandas_plotting.html",
-    "title": "Plotting with Pandas",
-    "section": "",
-    "text": "We have seen in Teaching Block 1 that matplotlib is the default go-to library for plotting scientific data.\nWe have now been playing with pandas as a convenient tool to interact directly with datasets\nIt is desirable to find immediate ways to do data exploration from pandas data structures\n\nToday, we are precisely going to see how pandas data frames can be plotted, with an expressive and self-contained syntax."
-  },
-  {
     "objectID": "15/slides_pandas_plotting.html#plotting-data",
     "href": "15/slides_pandas_plotting.html#plotting-data",
     "title": "Plotting with Pandas",
-    "section": "",
-    "text": "We have seen in Teaching Block 1 that matplotlib is the default go-to library for plotting scientific data.\nWe have now been playing with pandas as a convenient tool to interact directly with datasets\nIt is desirable to find immediate ways to do data exploration from pandas data structures\n\nToday, we are precisely going to see how pandas data frames can be plotted, with an expressive and self-contained syntax."
+    "section": "Plotting data",
+    "text": "Plotting data\n\nWe have seen in Teaching Block 1 that matplotlib is the default go-to library for plotting scientific data.\nWe have now been playing with pandas as a convenient tool to interact directly with datasets\nIt is desirable to find immediate ways to do data exploration from pandas data structures\n\nToday, we are precisely going to see how pandas data frames can be plotted, with an expressive and self-contained syntax."
   },
   {
     "objectID": "15/slides_pandas_plotting.html#plotting-with-pandas",
@@ -6947,18 +6837,11 @@
     ]
   },
   {
-    "objectID": "14/slides_pandas_preprocessing.html",
-    "href": "14/slides_pandas_preprocessing.html",
-    "title": "Pandas Data Preprocessing",
-    "section": "",
-    "text": "Pandas provides flexible data ingestion capabilities that allow you to read data from various sources. The read_csv() function is particularly versatile, accepting both local file paths and public URLs. This makes it easy to work with data stored on your computer or hosted online without changing your code structure."
-  },
-  {
     "objectID": "14/slides_pandas_preprocessing.html#loading-data-from-multiple-sources",
     "href": "14/slides_pandas_preprocessing.html#loading-data-from-multiple-sources",
     "title": "Pandas Data Preprocessing",
-    "section": "",
-    "text": "Pandas provides flexible data ingestion capabilities that allow you to read data from various sources. The read_csv() function is particularly versatile, accepting both local file paths and public URLs. This makes it easy to work with data stored on your computer or hosted online without changing your code structure."
+    "section": "Loading Data from Multiple Sources",
+    "text": "Loading Data from Multiple Sources\nPandas provides flexible data ingestion capabilities that allow you to read data from various sources. The read_csv() function is particularly versatile, accepting both local file paths and public URLs. This makes it easy to work with data stored on your computer or hosted online without changing your code structure."
   },
   {
     "objectID": "14/slides_pandas_preprocessing.html#initial-data-exploration",
